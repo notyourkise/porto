@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# foto asli, tidak ikut deploy
+/photos-original/
+
+# catatan kerja lokal, tidak untuk repo publik
+/.kiro/
+/.impeccable/
+/anti-slop/
+/PRODUCT.md

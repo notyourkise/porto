@@ -1,0 +1,260 @@
+export const locales = ["id", "en"] as const;
+export type Locale = (typeof locales)[number];
+
+export const isLocale = (value: string): value is Locale =>
+  (locales as readonly string[]).includes(value);
+
+/** Isi data di bawah ini. Yang masih kosong tidak ditampilkan di halaman. */
+export const site = {
+  name: "Muhammad Fikri Haikal Ariadma",
+  shortName: "Fikri Haikal",
+  email: "haikalariadma07@gmail.com",
+  github: "https://github.com/notyourkise",
+  linkedin: "https://www.linkedin.com/in/fikri-haikal-ariadma",
+  /** Taruh PDF di folder public, lalu isi misalnya "/cv.pdf". */
+  cv: "",
+  /** Foto untuk carousel hero, ditampilkan sesuai urutan. */
+  photos: [
+    { src: "/foto/ikn.jpg", position: "50% 100%", alt: { id: "Fikri di dek pandang dengan kawasan IKN di belakang", en: "Fikri on a viewing deck overlooking the Nusantara capital area" } },
+    { src: "/foto/kampus-taman.jpg", position: "50% 100%", alt: { id: "Fikri beralmamater di taman kampus", en: "Fikri in a university blazer in a campus garden" } },
+    { src: "/foto/kampus-gerbang.jpg", position: "50% 100%", alt: { id: "Fikri beralmamater di depan gedung fakultas", en: "Fikri in a university blazer outside a faculty building" } },
+    { src: "/foto/santai.jpg", position: "75% 50%", alt: { id: "Fikri sedang santai di kebun binatang", en: "Fikri relaxing at a zoo" } },
+  ],
+};
+
+const id = {
+  meta: {
+    title: "Muhammad Fikri Haikal Ariadma | Backend & Infrastructure Engineer",
+    description:
+      "Portofolio Fikri: backend web, infrastruktur server, deployment, dan keamanan aplikasi.",
+  },
+  nav: { projects: "Project", experience: "Pengalaman", about: "Tentang", contact: "Kontak", cv: "Unduh CV" },
+  themeLabel: "Ganti tema terang atau gelap",
+  carousel: { label: "Galeri foto", show: "Tampilkan foto" },
+  switchLabel: "Switch to English",
+  hero: {
+    role: "Backend & Infrastructure Engineer",
+    summary: "Saya membangun aplikasi backend, lalu menjalankan dan mengamankannya di server.",
+    primary: "Lihat project",
+    secondary: "Hubungi saya",
+  },
+  projects: {
+    title: "Project utama",
+    flow: "Alur sistem",
+    items: [
+      {
+        name: "SIGAP",
+        summary:
+          "Sistem Informasi Gangguan Aset Pusat: pengelolaan aset serta pemantauan dan pemeliharaan CCTV. Dikembangkan saat magang di Otorita IKN.",
+        highlight: "QR Code terenkripsi AES-256",
+        flow: ["Next.js", "Go Fiber", "PostgreSQL"],
+        stack: ["Go Fiber", "Next.js", "PostgreSQL", "MediaMTX"],
+      },
+      {
+        name: "Simpres5",
+        summary: "Sistem presensi siswa berbasis web untuk SMKN 5 Samarinda, proyek tugas akhir saya.",
+        highlight: "Pipeline CI/CD 7 tahap dengan atomic release",
+        flow: ["GitHub Actions", "Atomic release", "Nginx"],
+        stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "AES-256"],
+      },
+      {
+        name: "Infrastruktur self-hosted",
+        summary:
+          "Layanan yang saya kelola sendiri di VPS Ubuntu, termasuk P9 Vault (pengelola kata sandi pribadi) dan Zenoba (platform belajar IT Infrastructure).",
+        highlight: "Server dikelola mandiri",
+        flow: ["Cloudflare", "Nginx", "Docker"],
+        stack: ["Ubuntu", "Docker", "Nginx", "Cloudflare"],
+      },
+    ],
+  },
+  others: {
+    title: "Project lain",
+    items: [
+      { name: "Salut UT Kalimantan Timur", summary: "Portal berita dan sistem pendaftaran mahasiswa dengan Laravel dan Filament." },
+      { name: "Website SMKN 5 Samarinda", summary: "Website profil sekolah, tercatat sebagai Hak Cipta Program Komputer." },
+      { name: "Ummu Nada", summary: "Aplikasi web dengan login Google OAuth 2.0, tercatat sebagai Hak Cipta Program Komputer." },
+    ],
+  },
+  services: {
+    title: "Yang bisa saya bantu",
+    items: [
+      { name: "Aplikasi web", summary: "Perancangan database, API, dan aplikasi sampai siap dipakai." },
+      { name: "Setup server", summary: "Konfigurasi VPS Linux, Nginx, Docker, domain, dan Cloudflare." },
+      { name: "Deployment otomatis", summary: "Pipeline rilis dengan GitHub Actions supaya update lebih terkendali." },
+    ],
+  },
+  experience: {
+    title: "Pengalaman",
+    items: [
+      {
+        place: "Otorita Ibu Kota Nusantara",
+        role: "Magang, tim Smart Infrastructure",
+        period: "Juli - Desember 2026",
+        summary: "Mengembangkan SIGAP, mengonfigurasi Headwind MDM untuk e-Kiosk, provisi server Proxmox, dan monitoring jaringan dengan Checkmk.",
+      },
+      {
+        place: "PT Berca Hardayaperkasa",
+        role: "National Support Associate, lepas",
+        period: "",
+        summary: "Implementasi dan dukungan infrastruktur jaringan, access point, dan perangkat kerja.",
+      },
+      {
+        place: "Institut Teknologi Kalimantan",
+        role: "Asisten dosen",
+        period: "",
+        summary: "Mata kuliah Pemrograman Lanjut dan Keamanan Sistem Informasi.",
+      },
+      {
+        place: "Google Student Ambassador",
+        role: "Ambassador",
+        period: "2026",
+        summary: "Menyelenggarakan kegiatan Gemini & Google AI 101 dan Gemini in Action untuk mahasiswa.",
+      },
+    ],
+  },
+  about: {
+    title: "Tentang saya",
+    body: [
+      "Saya Muhammad Fikri Haikal Ariadma, mahasiswa S1 Sistem Informasi Institut Teknologi Kalimantan yang sudah sidang skripsi dan menunggu wisuda April 2027. Saya fokus di backend web, infrastruktur IT, administrasi sistem, DevOps, jaringan, dan keamanan siber.",
+      "Bagi saya, membangun perangkat lunak tidak berhenti di aplikasi yang berjalan. Arsitekturnya juga harus aman, efisien, terukur, dan mudah dipelihara. Karena itu saya mengerjakan alurnya dari perancangan database dan API, enkripsi, sampai administrasi server Linux, container, dan otomatisasi deployment di VPS.",
+      "Selama magang di Otorita Ibu Kota Nusantara, saya mengembangkan SIGAP dan ikut mengelola infrastruktur. Di sana saya juga belajar pengelolaan aset TI, monitoring jaringan, Business Continuity Plan, Disaster Recovery Plan, audit sistem informasi, dan tata kelola TI.",
+      "Sekarang saya sedang mendalami keamanan aplikasi web dan penetration testing di lingkungan latihan Kali Linux, termasuk SQL Injection dan XSS. Saya juga memanfaatkan tools AI seperti Gemini CLI, Codex, dan OpenCode untuk mempercepat pengembangan.",
+    ],
+    skills: [
+      { group: "Backend", items: "Go Fiber, Laravel, PostgreSQL, MySQL" },
+      { group: "Frontend", items: "Next.js, Tailwind CSS" },
+      { group: "Infrastruktur", items: "Linux, Docker, Nginx, Proxmox, Cloudflare" },
+      { group: "Otomatisasi", items: "Git, GitHub Actions" },
+      { group: "Keamanan", items: "AES-256, Kali Linux, pengujian SQL Injection dan XSS" },
+    ],
+  },
+  beyond: {
+    title: "Di luar kerja",
+    body: "Saya membuat game di Roblox Studio (WildLens, Scrub & Flip), bereksperimen dengan pembelajaran 3D lewat Simulator Ekonomi Kantin, dan mengelola produksi konten lewat Social Content Hub.",
+  },
+  contact: {
+    title: "Mari ngobrol",
+    body: "Terbuka untuk lowongan kerja, proyek freelance, dan kolaborasi.",
+    pending: "Kontak akan segera ditambahkan.",
+  },
+};
+
+export type Dictionary = typeof id;
+
+const en: Dictionary = {
+  meta: {
+    title: "Muhammad Fikri Haikal Ariadma | Backend & Infrastructure Engineer",
+    description: "Fikri's portfolio: web backends, server infrastructure, deployment, and application security.",
+  },
+  nav: { projects: "Projects", experience: "Experience", about: "About", contact: "Contact", cv: "Download CV" },
+  themeLabel: "Toggle light or dark theme",
+  carousel: { label: "Photo gallery", show: "Show photo" },
+  switchLabel: "Ganti ke Bahasa Indonesia",
+  hero: {
+    role: "Backend & Infrastructure Engineer",
+    summary: "I build backend applications, then run and secure them on the server.",
+    primary: "View projects",
+    secondary: "Contact me",
+  },
+  projects: {
+    title: "Featured projects",
+    flow: "System flow",
+    items: [
+      {
+        name: "SIGAP",
+        summary:
+          "A central asset disruption system for managing assets and monitoring and maintaining CCTV. Built during my internship at the Nusantara Capital Authority.",
+        highlight: "AES-256 encrypted QR codes",
+        flow: ["Next.js", "Go Fiber", "PostgreSQL"],
+        stack: ["Go Fiber", "Next.js", "PostgreSQL", "MediaMTX"],
+      },
+      {
+        name: "Simpres5",
+        summary: "A web-based student attendance system for SMKN 5 Samarinda, built as my final-year project.",
+        highlight: "7-stage CI/CD pipeline with atomic releases",
+        flow: ["GitHub Actions", "Atomic release", "Nginx"],
+        stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "AES-256"],
+      },
+      {
+        name: "Self-hosted infrastructure",
+        summary:
+          "Services I run myself on an Ubuntu VPS, including P9 Vault (a personal password manager) and Zenoba (an IT infrastructure learning platform).",
+        highlight: "Servers I manage myself",
+        flow: ["Cloudflare", "Nginx", "Docker"],
+        stack: ["Ubuntu", "Docker", "Nginx", "Cloudflare"],
+      },
+    ],
+  },
+  others: {
+    title: "Other projects",
+    items: [
+      { name: "Salut UT East Kalimantan", summary: "News portal and student registration system built with Laravel and Filament." },
+      { name: "SMKN 5 Samarinda website", summary: "School profile website with a registered software copyright." },
+      { name: "Ummu Nada", summary: "Web application with Google OAuth 2.0 sign-in and a registered software copyright." },
+    ],
+  },
+  services: {
+    title: "How I can help",
+    items: [
+      { name: "Web applications", summary: "Database design, APIs, and applications taken through to production." },
+      { name: "Server setup", summary: "Linux VPS, Nginx, Docker, domain, and Cloudflare configuration." },
+      { name: "Automated deployment", summary: "Release pipelines with GitHub Actions for more controlled updates." },
+    ],
+  },
+  experience: {
+    title: "Experience",
+    items: [
+      {
+        place: "Nusantara Capital Authority (OIKN)",
+        role: "Intern, Smart Infrastructure team",
+        period: "July - December 2026",
+        summary: "Built SIGAP, configured Headwind MDM for e-Kiosks, provisioned Proxmox servers, and monitored the network with Checkmk.",
+      },
+      {
+        place: "PT Berca Hardayaperkasa",
+        role: "National Support Associate, freelance",
+        period: "",
+        summary: "Implemented and supported network infrastructure, access points, and work devices.",
+      },
+      {
+        place: "Institut Teknologi Kalimantan",
+        role: "Teaching assistant",
+        period: "",
+        summary: "Advanced Programming and Information System Security courses.",
+      },
+      {
+        place: "Google Student Ambassador",
+        role: "Ambassador",
+        period: "2026",
+        summary: "Organized Gemini & Google AI 101 and Gemini in Action sessions for students.",
+      },
+    ],
+  },
+  about: {
+    title: "About me",
+    body: [
+      "I am Muhammad Fikri Haikal Ariadma, an Information Systems student at Institut Teknologi Kalimantan. I have defended my thesis and will graduate in April 2027. My focus is web backends, IT infrastructure, system administration, DevOps, networking, and cybersecurity.",
+      "To me, building software does not end when the application runs. The architecture also has to be secure, efficient, scalable, and maintainable. So I work across database and API design, encryption, Linux server administration, containers, and automated deployment on VPS.",
+      "During my internship at the Nusantara Capital Authority, I built SIGAP and helped manage infrastructure. I also learned IT asset management, network monitoring, business continuity and disaster recovery planning, information system auditing, and IT governance.",
+      "I am now going deeper into web application security and penetration testing in a Kali Linux lab, including SQL injection and XSS. I also use AI tools such as Gemini CLI, Codex, and OpenCode to speed up development.",
+    ],
+    skills: [
+      { group: "Backend", items: "Go Fiber, Laravel, PostgreSQL, MySQL" },
+      { group: "Frontend", items: "Next.js, Tailwind CSS" },
+      { group: "Infrastructure", items: "Linux, Docker, Nginx, Proxmox, Cloudflare" },
+      { group: "Automation", items: "Git, GitHub Actions" },
+      { group: "Security", items: "AES-256, Kali Linux, SQL injection and XSS testing" },
+    ],
+  },
+  beyond: {
+    title: "Outside work",
+    body: "I make games in Roblox Studio (WildLens, Scrub & Flip), experiment with 3D learning through a canteen economy simulator, and manage content production with Social Content Hub.",
+  },
+  contact: {
+    title: "Let's talk",
+    body: "Open to job opportunities, freelance projects, and collaboration.",
+    pending: "Contact details will be added soon.",
+  },
+};
+
+export const dictionaries: Record<Locale, Dictionary> = { id, en };

@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static export: hasil build ada di folder `out`, cukup disajikan Nginx.
+  output: "export",
+  trailingSlash: true,
   turbopack: {
     rules: {
       "*.css": {
