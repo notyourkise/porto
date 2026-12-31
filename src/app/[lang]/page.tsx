@@ -116,7 +116,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           <h2 className={heading}>{t.others.title}</h2>
           <ul className="mt-12 grid gap-5 md:grid-cols-2">
             {t.others.items.map((item, index) => (
-              <li key={item.name} data-spot className={cn("surface spot lift rounded-3xl p-7", index === 0 ? "tinted md:row-span-2 md:flex md:flex-col md:justify-end" : "bg-card")}>
+              <li key={item.name} data-spot className={cn("surface spot lift rounded-3xl p-7", index === 0 ? cn("tinted", t.others.items.length > 2 && "md:row-span-2 md:flex md:flex-col md:justify-end") : "bg-card")}>
                 <h3 className={cn("font-semibold tracking-tight", index === 0 ? "text-3xl" : "text-xl")}>{item.name}</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">{item.summary}</p>
               </li>
@@ -146,10 +146,28 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           <h2 className={cn(heading, "lg:sticky lg:top-32")}>{t.experience.title}</h2>
           <ol className="rail space-y-5 pl-8">
             {t.experience.items.map((item) => (
-              <li key={item.place} data-spot className="rail-item surface spot rounded-2xl bg-card p-6">
-                <h3 className="text-lg font-semibold">{item.place}</h3>
-                <p className="text-sm text-primary">{[item.role, item.period].filter(Boolean).join(", ")}</p>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{item.summary}</p>
+              <li
+                key={item.place}
+                data-spot
+                className={cn("rail-item surface spot rounded-2xl bg-card p-6", "photo" in item && "grid gap-5 sm:grid-cols-[1fr_10rem] sm:items-start")}
+              >
+                <div>
+                  <h3 className="text-lg font-semibold">{item.place}</h3>
+                  <p className="text-sm text-primary">{[item.role, item.period].filter(Boolean).join(", ")}</p>
+                  <p className="mt-3 leading-relaxed text-muted-foreground">{item.summary}</p>
+                </div>
+                {"photo" in item && item.photo && (
+                  // Di HP foto tampil di atas teks, di layar lebar pindah ke kanan.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={item.photo.src}
+                    alt={item.photo.alt}
+                    loading="lazy"
+                    width={720}
+                    height={960}
+                    className="-order-1 aspect-[4/3] w-full rounded-xl border object-cover object-[50%_35%] sm:order-none sm:aspect-[3/4]"
+                  />
+                )}
               </li>
             ))}
           </ol>
