@@ -43,24 +43,53 @@ const id = {
     flow: "Alur sistem",
     items: [
       {
+        name: "Zenoba",
+        meta: "Founder & CEO",
+        summary: "Platform belajar infrastruktur IT interaktif untuk siswa SMK TKJ dan pemula, tempat saya menjadi Founder dan CEO. Alurnya: materi, simulasi, lab, tantangan, lalu proyek konsultan. Modul Networking sudah tersedia, bidang lain menyusul.",
+        highlight: "Lab subnetting, VLAN, routing, dan troubleshooting",
+        flow: [],
+        stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Docker"],
+        link: { href: "https://zenoba.tech", text: "Kunjungi zenoba.tech" },
+        images: [{ src: "/projects/zenoba/home.jpg", label: "Beranda", alt: "Beranda Zenoba", full: "/projects/zenoba/full.jpg" }],
+      },
+      {
+        name: "Simpres5",
+        meta: "Tugas akhir · SMKN 5 Samarinda",
+        summary: "Sistem presensi siswa berbasis QR untuk SMKN 5 Samarinda, proyek tugas akhir saya. Petugas mengonfirmasi foto siswa dalam 60 detik, dan sistem peringatan dini menandai siswa yang sering alpa.",
+        highlight: "CI/CD 7 job dengan atomic release",
+        flow: ["GitHub Actions", "Atomic release", "Nginx"],
+        stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "Nginx"],
+        link: { href: "https://simpres5.zenoba.tech/login", text: "Kunjungi Simpres5" },
+        images: [
+          { src: "/projects/simpres5/login.jpg", thumb: "/projects/simpres5/foto.jpg", label: "Halaman masuk", alt: "Halaman masuk Simpres5" },
+        ],
+      },
+      {
         name: "SIGAP",
+        meta: "Magang di Otorita IKN · 2026",
         summary:
           "Sistem Informasi Gangguan Aset Pusat: pengelolaan aset serta pemantauan dan pemeliharaan CCTV. Dikembangkan saat magang di Otorita IKN.",
-        highlight: "QR Code terenkripsi AES-256",
+        highlight: "QR Code terenkripsi AES-256-GCM",
+        link: { href: "https://nexaspace.site/login", text: "Kunjungi SIGAP" },
+        images: [{ src: "/projects/sigap/login.jpg", thumb: "/projects/sigap/foto.jpg", label: "Halaman masuk", alt: "Halaman masuk SIGAP" }],
         flow: ["Next.js", "Go Fiber", "PostgreSQL"],
         stack: ["Go Fiber", "Next.js", "PostgreSQL", "MediaMTX"],
       },
       {
-        name: "Simpres5",
-        summary: "Sistem presensi siswa berbasis web untuk SMKN 5 Samarinda, proyek tugas akhir saya.",
-        highlight: "Pipeline CI/CD 7 tahap dengan atomic release",
-        flow: ["GitHub Actions", "Atomic release", "Nginx"],
-        stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "AES-256"],
+        name: "Salut UT Samarinda",
+        meta: "Web developer freelance · November 2025",
+        summary: "Website profil dan portal berita untuk Sentra Layanan Universitas Terbuka (SALUT) Samarinda, berisi berita, agenda, galeri, dan informasi akademik.",
+        highlight: "Berita dan konten dikelola lewat panel admin Filament",
+        flow: ["Laravel", "Filament"],
+        stack: ["Laravel", "Filament"],
+        link: { href: "https://salut-utsamarinda.com/", text: "Kunjungi Salut UT" },
+        images: [{ src: "/projects/salut-ut/home.jpg", label: "Beranda", alt: "Beranda website Salut UT Samarinda", full: "/projects/salut-ut/full.jpg" }],
       },
       {
         name: "Infrastruktur self-hosted",
+        meta: "Proyek pribadi",
         summary:
-          "Layanan yang saya kelola sendiri di VPS Ubuntu, termasuk P9 Vault (pengelola kata sandi pribadi) dan Zenoba (platform belajar IT Infrastructure).",
+          "Layanan yang saya kelola sendiri di VPS Ubuntu, termasuk P9 Vault, pengelola kata sandi pribadi.",
         highlight: "Server dikelola mandiri",
         flow: ["Cloudflare", "Nginx", "Docker"],
         stack: ["Ubuntu", "Docker", "Nginx", "Cloudflare"],
@@ -70,7 +99,6 @@ const id = {
   others: {
     title: "Project lain",
     items: [
-      { name: "Salut UT Kalimantan Timur", summary: "Portal berita dan sistem pendaftaran mahasiswa dengan Laravel dan Filament." },
       { name: "Website SMKN 5 Samarinda", summary: "Website profil sekolah, tercatat sebagai Hak Cipta Program Komputer." },
       { name: "Ummu Nada", summary: "Aplikasi web dengan login Google OAuth 2.0, tercatat sebagai Hak Cipta Program Komputer." },
     ],
@@ -86,6 +114,7 @@ const id = {
   experience: {
     title: "Pengalaman",
     items: [
+      { place: "Zenoba", role: "Founder dan CEO", period: "", summary: "Membangun platform belajar infrastruktur IT interaktif di zenoba.tech." },
       {
         place: "Otorita Ibu Kota Nusantara",
         role: "Magang, tim Smart Infrastructure",
@@ -161,24 +190,53 @@ const en: Dictionary = {
     flow: "System flow",
     items: [
       {
+        name: "Zenoba",
+        meta: "Founder & CEO",
+        summary: "An interactive IT infrastructure learning platform for vocational students and beginners, where I am Founder and CEO. It moves from lessons and simulators to labs, challenges, and consultant projects. The Networking path is available, with other fields to follow.",
+        highlight: "Subnetting, VLAN, routing, and troubleshooting labs",
+        flow: [],
+        stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Docker"],
+        link: { href: "https://zenoba.tech", text: "Visit zenoba.tech" },
+        images: [{ src: "/projects/zenoba/home.jpg", label: "Home page", alt: "Zenoba home page", full: "/projects/zenoba/full.jpg" }],
+      },
+      {
+        name: "Simpres5",
+        meta: "Final-year project · SMKN 5 Samarinda",
+        summary: "A QR-based student attendance system for SMKN 5 Samarinda, built as my final-year project. Officers confirm the student photo within 60 seconds, and an early warning system flags frequent unexcused absences.",
+        highlight: "7-job CI/CD with atomic releases",
+        flow: ["GitHub Actions", "Atomic release", "Nginx"],
+        stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "Nginx"],
+        link: { href: "https://simpres5.zenoba.tech/login", text: "Visit Simpres5" },
+        images: [
+          { src: "/projects/simpres5/login.jpg", thumb: "/projects/simpres5/foto.jpg", label: "Sign in", alt: "Simpres5 sign-in page" },
+        ],
+      },
+      {
         name: "SIGAP",
+        meta: "Internship at the Nusantara Capital Authority · 2026",
         summary:
           "A central asset disruption system for managing assets and monitoring and maintaining CCTV. Built during my internship at the Nusantara Capital Authority.",
-        highlight: "AES-256 encrypted QR codes",
+        highlight: "AES-256-GCM encrypted QR codes",
+        link: { href: "https://nexaspace.site/login", text: "Visit SIGAP" },
+        images: [{ src: "/projects/sigap/login.jpg", thumb: "/projects/sigap/foto.jpg", label: "Sign in", alt: "SIGAP sign-in page" }],
         flow: ["Next.js", "Go Fiber", "PostgreSQL"],
         stack: ["Go Fiber", "Next.js", "PostgreSQL", "MediaMTX"],
       },
       {
-        name: "Simpres5",
-        summary: "A web-based student attendance system for SMKN 5 Samarinda, built as my final-year project.",
-        highlight: "7-stage CI/CD pipeline with atomic releases",
-        flow: ["GitHub Actions", "Atomic release", "Nginx"],
-        stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "AES-256"],
+        name: "Salut UT Samarinda",
+        meta: "Freelance web developer · November 2025",
+        summary: "Profile and news website for the Universitas Terbuka service center (SALUT) in Samarinda, with news, agenda, gallery, and academic information.",
+        highlight: "News and content managed through a Filament admin panel",
+        flow: ["Laravel", "Filament"],
+        stack: ["Laravel", "Filament"],
+        link: { href: "https://salut-utsamarinda.com/", text: "Visit Salut UT" },
+        images: [{ src: "/projects/salut-ut/home.jpg", label: "Home page", alt: "Salut UT Samarinda home page", full: "/projects/salut-ut/full.jpg" }],
       },
       {
         name: "Self-hosted infrastructure",
+        meta: "Personal project",
         summary:
-          "Services I run myself on an Ubuntu VPS, including P9 Vault (a personal password manager) and Zenoba (an IT infrastructure learning platform).",
+          "Services I run myself on an Ubuntu VPS, including P9 Vault, a personal password manager.",
         highlight: "Servers I manage myself",
         flow: ["Cloudflare", "Nginx", "Docker"],
         stack: ["Ubuntu", "Docker", "Nginx", "Cloudflare"],
@@ -188,7 +246,6 @@ const en: Dictionary = {
   others: {
     title: "Other projects",
     items: [
-      { name: "Salut UT East Kalimantan", summary: "News portal and student registration system built with Laravel and Filament." },
       { name: "SMKN 5 Samarinda website", summary: "School profile website with a registered software copyright." },
       { name: "Ummu Nada", summary: "Web application with Google OAuth 2.0 sign-in and a registered software copyright." },
     ],
@@ -204,6 +261,7 @@ const en: Dictionary = {
   experience: {
     title: "Experience",
     items: [
+      { place: "Zenoba", role: "Founder and CEO", period: "", summary: "Building an interactive IT infrastructure learning platform at zenoba.tech." },
       {
         place: "Nusantara Capital Authority (OIKN)",
         role: "Intern, Smart Infrastructure team",

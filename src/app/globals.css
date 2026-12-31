@@ -330,19 +330,132 @@ body {
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.stack-card:hover .iso-slab {
+.project-detail:hover .iso-slab {
   --gap: 70px;
 }
 
-/* Kartu project menumpuk saat digulir, hanya kalau layarnya cukup besar. */
-@media (min-width: 1024px) and (min-height: 700px) {
-  .stack-card {
-    position: sticky;
-    top: calc(7rem + var(--n) * 1.25rem);
-    min-height: 27rem;
+/* Project disusun seperti kipas. Titik putar tiap kartu ada di bawahnya. */
+.fan {
+  --w: 36vw;
+  --step: 11vw;
+  /* Di HP kipas lebih tegak supaya kartu ujung tidak terpotong layar. */
+  --rot: 5deg;
+  position: relative;
+  height: calc(var(--w) * 1.25 + 4.5rem);
+  margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .fan {
+    --w: clamp(11rem, 17vw, 19rem);
+    --step: calc(var(--w) * 0.96);
+    --rot: 7deg;
   }
 }
 
+.fan-card {
+  position: absolute;
+  top: 2.5rem;
+  left: calc(50% - var(--w) / 2);
+  display: flex;
+  flex-direction: column;
+  width: var(--w);
+  height: calc(var(--w) * 1.25);
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transform: translate(calc(var(--o) * var(--step)), calc(var(--o) * var(--o) * 0.9rem)) rotate(calc(var(--o) * var(--rot)));
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s,
+    filter 0.4s,
+    box-shadow 0.4s;
+}
+
+.fan-face {
+  display: block;
+  flex: none;
+  /* Tinggi gambar sama di semua kartu, teks di bawahnya yang menyesuaikan. */
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--muted);
+}
+
+/* Kipas merenggang sedikit saat didekati kursor. */
+@media (hover: hover) {
+  .fan:hover .fan-card {
+    transform: translate(calc(var(--o) * var(--step) * 1.08), calc(var(--o) * var(--o) * 0.9rem)) rotate(calc(var(--o) * var(--rot) * 1.15));
+  }
+  .fan:hover .fan-card:hover {
+    transform: translate(calc(var(--o) * var(--step) * 1.08), calc(var(--o) * var(--o) * 0.9rem - 1.5rem)) rotate(calc(var(--o) * var(--rot) * 0.55));
+  }
+}
+
+.fan-card:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.fan .fan-card[aria-pressed="true"] {
+  border-color: var(--primary);
+  transform: translate(calc(var(--o) * var(--step)), -2rem) rotate(0deg) scale(1.06);
+}
+
+.project-detail {
+  transition:
+    opacity 0.45s ease,
+    translate 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+.project-detail:not([data-state="active"]) {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 1rem;
+  transition:
+    opacity 0.3s ease,
+    translate 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+/* Kartu yang tidak dipilih diredupkan supaya kartu aktif jelas. */
+.fan-card[aria-pressed="false"] {
+  filter: grayscale(0.6) brightness(0.94);
+}
+
+.dark .fan-card[aria-pressed="false"] {
+  filter: grayscale(0.6) brightness(0.72);
+}
+
+.fan-card[aria-pressed="false"]:hover,
+.fan-card[aria-pressed="false"]:focus-visible {
+  filter: none;
+}
+
+.fan .fan-card[aria-pressed="true"] {
+  box-shadow: 0 40px 70px -24px var(--shade), 0 18px 30px -18px var(--shade);
+}
+
+/* Panel detail masuk dari arah project yang dituju (--dir: 1 ke kanan, -1 ke kiri). */
+.project-detail[data-state="idle"] {
+  translate: calc(var(--dir) * 3rem) 0;
+  transition: none;
+}
+
+.project-detail[data-state="leave"] {
+  translate: calc(var(--dir) * -3rem) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan-card,
+  .project-detail,
+  .project-detail:not([data-state="active"]) {
+    transition: none;
+  }
+}
 .lift {
   transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }

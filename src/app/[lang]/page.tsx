@@ -10,7 +10,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { notFound } from "next/navigation";
 import { FloatingIcons } from "@/components/hero-extras";
-import { LayerStack } from "@/components/layer-stack";
+import { ProjectFan } from "@/components/project-fan";
 import { PhotoCarousel } from "@/components/photo-carousel";
 import { PointerFx } from "@/components/pointer-fx";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -109,28 +109,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
 
         <section id="projects" className={section}>
           <h2 className={heading}>{t.projects.title}</h2>
-          <div className="mt-12 space-y-8">
-            {t.projects.items.map((project, index) => (
-              <article
-                key={project.name}
-                data-spot
-                className="stack-card surface spot grid overflow-hidden rounded-3xl bg-card lg:grid-cols-2"
-                style={{ "--n": index } as React.CSSProperties}
-              >
-                <div className="flex flex-col p-7 md:p-10">
-                  <h3 className="text-3xl font-semibold tracking-tight">{project.name}</h3>
-                  <p className="mt-4 leading-relaxed text-muted-foreground">{project.summary}</p>
-                  <p className="mt-5 text-lg font-medium text-primary">{project.highlight}</p>
-                  <ul className="mt-auto flex flex-wrap gap-2 pt-8">
-                    {project.stack.map((tech) => (
-                      <li key={tech} className="rounded-lg border bg-muted px-2.5 py-1 font-mono text-xs">{tech}</li>
-                    ))}
-                  </ul>
-                </div>
-                <LayerStack steps={project.flow} label={t.projects.flow} />
-              </article>
-            ))}
-          </div>
+          <ProjectFan projects={t.projects.items} flowLabel={t.projects.flow} />
         </section>
 
         <section className={cn(section, "reveal")}>
