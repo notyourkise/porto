@@ -61,7 +61,7 @@ const id = {
         stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "Nginx"],
         link: { href: "https://simpres5.zenoba.tech/login", text: "Kunjungi Simpres5" },
         images: [
-          { src: "/projects/simpres5/login.jpg", thumb: "/projects/simpres5/foto.jpg", label: "Halaman masuk", alt: "Halaman masuk Simpres5" },
+          { src: "/projects/simpres5/login.jpg", thumb: "/projects/simpres5/form.jpg", label: "Halaman masuk", alt: "Halaman masuk Simpres5" },
         ],
       },
       {
@@ -121,6 +121,12 @@ const id = {
         role: "Magang, tim Smart Infrastructure",
         period: "Juli - Desember 2026",
         summary: "Mengembangkan SIGAP, mengonfigurasi Headwind MDM untuk e-Kiosk, provisi server Proxmox, dan monitoring jaringan dengan Checkmk.",
+      },
+      {
+        place: "SMKN 5 Samarinda",
+        role: "Web developer, lepas",
+        period: "Februari 2026",
+        summary: "Membangun website profil resmi SMK Negeri 5 Samarinda dengan Laravel dan Filament, tercatat sebagai Hak Cipta Program Komputer.",
       },
       {
         place: "SALUT UT Samarinda",
@@ -216,7 +222,7 @@ const en: Dictionary = {
         stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "Nginx"],
         link: { href: "https://simpres5.zenoba.tech/login", text: "Visit Simpres5" },
         images: [
-          { src: "/projects/simpres5/login.jpg", thumb: "/projects/simpres5/foto.jpg", label: "Sign in", alt: "Simpres5 sign-in page" },
+          { src: "/projects/simpres5/login.jpg", thumb: "/projects/simpres5/form.jpg", label: "Sign in", alt: "Simpres5 sign-in page" },
         ],
       },
       {
@@ -276,6 +282,12 @@ const en: Dictionary = {
         role: "Intern, Smart Infrastructure team",
         period: "July - December 2026",
         summary: "Built SIGAP, configured Headwind MDM for e-Kiosks, provisioned Proxmox servers, and monitored the network with Checkmk.",
+      },
+      {
+        place: "SMKN 5 Samarinda",
+        role: "Web developer, freelance",
+        period: "February 2026",
+        summary: "Built the official profile website for SMK Negeri 5 Samarinda with Laravel and Filament, registered as a software copyright.",
       },
       {
         place: "SALUT UT Samarinda",
