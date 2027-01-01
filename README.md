@@ -1,38 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portofolio — Muhammad Fikri Haikal Ariadma
 
-## Getting Started
+Website portofolio statis dwibahasa (`id` dan `en`) yang dibangun dengan Next.js App Router, TypeScript, dan Tailwind CSS v4. Hasil build berupa static export di folder `out/` sehingga bisa langsung disajikan menggunakan Nginx tanpa runtime Node.js di server produksi.
 
-First, run the development server:
+## Teknologi
+
+- **Framework**: Next.js 16 (`output: "export"`, `trailingSlash: true`) & React 19
+- **Styling & UI**: Tailwind CSS v4 (`@tailwindcss/turbopack`), `@base-ui/react`, `shadcn`
+- **Ikon**: `@phosphor-icons/react`, `simple-icons`
+
+## Pengembangan Lokal
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000). Halaman `/` akan mengarahkan otomatis ke `/id/` atau `/en/` sesuai bahasa browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Perintah lain:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint   # Cek aturan ESLint
+npm run build  # Hasilkan static export ke folder out/
+```
 
-## Learn More
+## Struktur Utama
 
-To learn more about Next.js, take a look at the following resources:
+- `src/content/profile.ts` — Sumber data terpusat untuk profil, tautan kontak, foto hero, daftar project, pengalaman, dan keahlian (`id` & `en`).
+- `src/app/(root)/` — Halaman root `/` untuk redirect bahasa.
+- `src/app/[lang]/` — Layout dan halaman utama statis (`/id/` dan `/en/`).
+- `src/components/` — Komponen interaktif (`ProjectFan`, `ProjectGallery`, `PhotoCarousel`, `PointerFx`, `ThemeToggle`, dll.).
+- `public/foto/` & `public/projects/` — Aset foto profil dan tangkapan layar project.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> Untuk menampilkan tombol unduh CV di navbar, taruh file PDF di `public/` (misalnya `public/cv.pdf`) lalu isi properti `site.cv` di `src/content/profile.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Build & Deploy (Nginx)
 
-## Deploy on Vercel
+1. Jalankan build statis:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npm run build
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. Unggah isi folder `out/` ke direktori web server (misalnya `/var/www/porto`).
 
-# porto
+3. Contoh konfigurasi Nginx untuk static export dengan `trailingSlash: true`:
+
+   ```nginx
+   server {
+       listen 80;
+       server_name domain-anda.com;
+
+       root /var/www/porto;
+       index index.html;
+
+       location / {
+           try_files $uri $uri/ =404;
+       }
+
+       location /_next/static/ {
+           expires 1y;
+           add_header Cache-Control "public, immutable";
+       }
+   }
+   ```
