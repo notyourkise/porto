@@ -2,6 +2,7 @@ import {
   ArrowRightIcon,
   ArrowUpRightIcon,
   BrowserIcon,
+  DownloadSimpleIcon,
   EnvelopeSimpleIcon,
   GithubLogoIcon,
   HardDrivesIcon,
@@ -54,7 +55,13 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
               <a className="nav-link" href="#contact">{t.nav.contact}</a>
             </nav>
             {site.cv && (
-              <a href={site.cv} download className={buttonVariants({ variant: "outline", size: "lg" }) + " h-11"}>{t.nav.cv}</a>
+              <a
+                href={site.cv}
+                download="CV-Muhammad-Fikri-Haikal-Ariadma.pdf"
+                className={cn(buttonVariants({ variant: "outline", size: "lg" }), "hidden h-11 sm:inline-flex")}
+              >
+                {t.nav.cv}
+              </a>
             )}
             {/* Muat ulang penuh agar atribut lang dan tema diterapkan dari awal. */}
             <a href={`/${other}/`} hrefLang={other} aria-label={t.switchLabel} className={cn(buttonVariants({ variant: "ghost", size: "lg" }), "h-11 min-w-11 font-mono text-base uppercase")}>
@@ -85,6 +92,15 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
                 {t.hero.primary} <ArrowRightIcon />
               </a>
               <a href="#contact" className={cn(buttonVariants({ variant: "outline" }), cta, "surface")}>{t.hero.secondary}</a>
+              {site.cv && (
+                <a
+                  href={site.cv}
+                  download="CV-Muhammad-Fikri-Haikal-Ariadma.pdf"
+                  className={cn(buttonVariants({ variant: "outline" }), cta, "surface")}
+                >
+                  <DownloadSimpleIcon /> {t.nav.cv}
+                </a>
+              )}
             </div>
           </div>
 

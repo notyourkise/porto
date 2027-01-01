@@ -12,7 +12,7 @@ export const site = {
   github: "https://github.com/notyourkise",
   linkedin: "https://www.linkedin.com/in/fikri-haikal-ariadma",
   /** Taruh PDF di folder public, lalu isi misalnya "/cv.pdf". */
-  cv: "",
+  cv: "/cv.pdf",
   /** Foto untuk carousel hero, ditampilkan sesuai urutan. */
   photos: [
     { src: "/foto/ikn.jpg", position: "50% 100%", alt: { id: "Fikri di dek pandang dengan kawasan IKN di belakang", en: "Fikri on a viewing deck overlooking the Nusantara capital area" } },
