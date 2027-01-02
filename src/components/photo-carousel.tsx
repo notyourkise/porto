@@ -3,7 +3,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { playThrow } from "@/components/deck-animations";
-import { cn } from "@/lib/utils";
+
+const MAX_VISIBLE_DEPTH = 2;
 
 type Props = {
   photos: { src: string; alt: string; position: string }[];
@@ -49,7 +50,9 @@ export function PhotoCarousel({ photos, labels }: Props) {
     return () => clearTimeout(timer);
   }, [index, held, photos.length]);
 
+  const prevSlide = () => show((index + photos.length - 1) % photos.length);
   const nextSlide = () => show((index + 1) % photos.length);
+  const progressPct = ((index + 1) / photos.length) * 100;
 
   return (
     <section
@@ -60,7 +63,7 @@ export function PhotoCarousel({ photos, labels }: Props) {
       onFocus={(event) => setHeld(event.target.matches(":focus-visible"))}
       onBlur={() => setHeld(false)}
       onKeyDown={(event) => {
-        if (event.key === "ArrowLeft") show((index + photos.length - 1) % photos.length);
+        if (event.key === "ArrowLeft") prevSlide();
         if (event.key === "ArrowRight") nextSlide();
       }}
     >
@@ -68,31 +71,49 @@ export function PhotoCarousel({ photos, labels }: Props) {
         {`${labels.show} ${index + 1} ${labels.of} ${photos.length}: ${photos[index].alt}`}
       </span>
 
-      {/* Tumpukan kartu: --d adalah jarak tiap foto dari kartu paling depan. */}
+      {/* Tumpukan 3 lapis rapi; klik foto untuk lanjut ke foto berikutnya. */}
       <div className="deck [perspective:1100px]">
         <div
           ref={deck}
           data-tilt
+          role="button"
+          tabIndex={0}
+          aria-label={labels.nextHint}
           onClick={nextSlide}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              nextSlide();
+            }
+          }}
           title={labels.nextHint}
-          className="tilt relative aspect-[4/5] cursor-pointer"
+          className="tilt relative aspect-[4/5] cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
           {photos.map((photo, i) => {
             const depth = (i - index + photos.length) % photos.length;
+            const visibleDepth = Math.min(depth, MAX_VISIBLE_DEPTH);
+            const isHidden = depth > MAX_VISIBLE_DEPTH;
             return (
               <div
                 key={photo.src}
                 aria-roledescription="slide"
                 aria-hidden={depth !== 0}
                 className="deck-card surface rounded-3xl bg-card p-2"
-                style={{ "--d": depth, zIndex: photos.length - depth } as React.CSSProperties}
+                style={
+                  {
+                    "--d": visibleDepth,
+                    zIndex: photos.length - depth,
+                    opacity: isHidden ? 0 : 1,
+                    pointerEvents: depth === 0 ? "auto" : "none",
+                  } as React.CSSProperties
+                }
               >
                 <img
                   src={photo.src}
                   alt={photo.alt}
                   width={720}
                   height={900}
-                  loading={depth === 0 ? "eager" : "lazy"}
+                  loading={depth <= 1 ? "eager" : "lazy"}
                   fetchPriority={depth === 0 ? "high" : "auto"}
                   decoding="async"
                   className="size-full rounded-2xl object-cover"
@@ -104,24 +125,14 @@ export function PhotoCarousel({ photos, labels }: Props) {
         </div>
       </div>
 
-      <div className="mt-9 flex items-center justify-center gap-1">
-        {photos.map((photo, i) => (
-          <button
-            key={photo.src}
-            type="button"
-            className="grid size-11 cursor-pointer place-items-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            onClick={() => show(i)}
-            aria-label={`${labels.show} ${i + 1}`}
-            aria-current={i === index ? "true" : undefined}
-          >
-            <span
-              className={cn(
-                "h-2.5 rounded-full transition-all duration-200",
-                i === index ? "w-7 bg-primary" : "w-2.5 bg-muted-foreground/75 hover:bg-foreground/70",
-              )}
-            />
-          </button>
-        ))}
+      {/* Indikator progress bar ringkas tanpa angka dan tanpa tombol panah */}
+      <div className="mt-9 flex items-center justify-center">
+        <div className="h-1.5 w-40 overflow-hidden rounded-full bg-muted-foreground/25 sm:w-48">
+          <div
+            className="h-full rounded-full bg-primary transition-all duration-500"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
       </div>
     </section>
   );

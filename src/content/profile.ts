@@ -28,12 +28,34 @@ export type ProjectItem = {
   images?: ProjectImage[];
 };
 
+export type ServiceItem = {
+  name: string;
+  tag: string;
+  summary: string;
+  deliverables: string[];
+  stack: string[];
+};
+
+export type ExperienceTrack = "infra" | "web" | "campus";
+
+export type ExperiencePhoto = {
+  src: string;
+  alt: string;
+  caption?: string;
+  position?: string;
+  wide?: boolean;
+};
+
 export type ExperienceItem = {
   place: string;
+  shortPlace: string;
   role: string;
   period: string;
+  year: string;
+  track: ExperienceTrack;
   summary: string;
-  photo?: { src: string; alt: string };
+  highlights: string[];
+  photos?: ExperiencePhoto[];
 };
 
 export type OtherProjectItem = {
@@ -91,6 +113,22 @@ export const site = {
       },
     },
     {
+      src: "/foto/sesi-2.webp",
+      position: "50% 42%",
+      alt: {
+        id: "Fikri mengenakan kemeja HMSI saat kunjungan Studi Ekskursi di gedung Otorita IKN",
+        en: "Fikri wearing his HMSI shirt during a Study Excursion visit at the OIKN building",
+      },
+    },
+    {
+      src: "/foto/asisten-dosen.webp",
+      position: "28% 35%",
+      alt: {
+        id: "Fikri mengajar di depan papan tulis saat sesi asistensi mahasiswa",
+        en: "Fikri teaching in front of a whiteboard during a student assistant session",
+      },
+    },
+    {
       src: "/foto/kampus-taman.webp",
       position: "50% 100%",
       alt: {
@@ -104,6 +142,70 @@ export const site = {
       alt: {
         id: "Fikri beralmamater di depan gedung kampus",
         en: "Fikri in a university blazer outside a campus building",
+      },
+    },
+    {
+      src: "/foto/bromo-jeep.webp",
+      position: "55% 45%",
+      alt: {
+        id: "Fikri di samping jip klasik dengan latar pegunungan Bromo",
+        en: "Fikri beside a classic jeep with the Bromo mountain range behind",
+      },
+    },
+    {
+      src: "/foto/madinah.webp",
+      position: "50% 35%",
+      alt: {
+        id: "Fikri di pelataran payung Masjid Nabawi, Madinah",
+        en: "Fikri in the umbrella courtyard of Al-Masjid an-Nabawi, Madinah",
+      },
+    },
+    {
+      src: "/foto/makkah.webp",
+      position: "50% 50%",
+      alt: {
+        id: "Fikri di depan Ka'bah, Masjidil Haram, Makkah",
+        en: "Fikri in front of the Kaaba at Masjid al-Haram, Makkah",
+      },
+    },
+    {
+      src: "/foto/vintage-toko.webp",
+      position: "50% 60%",
+      alt: {
+        id: "Fikri duduk di toko retro berisi piringan hitam dan elektronik klasik",
+        en: "Fikri sitting in a retro shop filled with vinyl records and vintage electronics",
+      },
+    },
+    {
+      src: "/foto/vintage-koleksi.webp",
+      position: "50% 55%",
+      alt: {
+        id: "Fikri melihat koleksi televisi tabung, kamera analog, dan radio antik",
+        en: "Fikri browsing shelves of vintage CRT televisions, film cameras, and antique radios",
+      },
+    },
+    {
+      src: "/foto/kafe-santai.webp",
+      position: "50% 60%",
+      alt: {
+        id: "Fikri duduk santai di depan kafe dengan kaus Transformasi Hijau dan Digital",
+        en: "Fikri sitting outside a cafe wearing his Green and Digital Transformation shirt",
+      },
+    },
+    {
+      src: "/foto/bandara-malam.webp",
+      position: "50% 62%",
+      alt: {
+        id: "Fikri di apron bandara pada malam hari dengan latar pesawat",
+        en: "Fikri on an airport tarmac at night in front of an aircraft",
+      },
+    },
+    {
+      src: "/foto/kebun-binatang.webp",
+      position: "72% 48%",
+      alt: {
+        id: "Fikri berkunjung ke kebun binatang dengan gajah di latar belakang",
+        en: "Fikri visiting a zoo with elephants in the background",
       },
     },
   ],
@@ -121,6 +223,7 @@ const id = {
   menuLabel: "Buka atau tutup menu navigasi",
   nav: {
     projects: "Project",
+    tools: "Tools",
     experience: "Pengalaman",
     about: "Tentang",
     contact: "Kontak",
@@ -350,76 +453,320 @@ const id = {
     items: [
       {
         name: "Backend & arsitektur API",
+        tag: "API & DATA",
         summary:
-          "Perancangan skema basis data relasional, REST API (Go Fiber / Laravel), autentikasi aman, hingga aplikasi siap produksi.",
+          "Perancangan skema basis data relasional, REST API terstruktur, autentikasi multi-peran, hingga layanan backend yang siap dipelihara jangka panjang.",
+        deliverables: ["Desain skema PostgreSQL & MySQL", "REST API Go Fiber, Laravel, & FastAPI", "Autentikasi, RBAC, & integrasi pihak ketiga"],
+        stack: ["Go Fiber", "Laravel", "FastAPI", "PostgreSQL", "MySQL"],
       },
       {
-        name: "Infrastruktur, jaringan & server",
+        name: "Jaringan & field engineering",
+        tag: "NETWORKING",
         summary:
-          "Administrasi Linux/Ubuntu VPS, Docker, Nginx, MikroTik routing/switching, monitoring Checkmk, WireGuard, dan Cloudflare.",
+          "Konfigurasi routing dan switching MikroTik (MTCRE, MTCNA), integrasi RouterOS API, instalasi perangkat jaringan lapangan, serta validasi go-live.",
+        deliverables: ["Routing, VLAN, & bandwidth management", "Instalasi switch, router, AP, & terminasi LAN", "Pengujian konektivitas & preventive maintenance"],
+        stack: ["MikroTik RouterOS", "MTCRE / MTCNA", "VLAN", "WiFiman", "G-NetTrack Lite"],
       },
       {
-        name: "Otomatisasi rilis & keamanan",
+        name: "Server Linux & containerisasi",
+        tag: "LINUX & OPS",
         summary:
-          "Pipeline CI/CD GitHub Actions dengan atomic release, enkripsi data, hardening layanan, serta pengujian dasar keamanan aplikasi web.",
+          "Administrasi VPS Ubuntu dari awal hingga produksi: reverse proxy HTTPS, isolasi layanan dengan Docker Compose, worker antrean, dan proteksi edge.",
+        deliverables: ["Setup & hardening Ubuntu VPS", "Reverse proxy Nginx, Caddy 2, & Cloudflare", "Orkestrasi Docker Compose & worker Celery/Redis"],
+        stack: ["Ubuntu Linux", "Docker", "Nginx", "Caddy 2", "Cloudflare", "Redis"],
       },
-    ],
+      {
+        name: "Observabilitas & smart infra",
+        tag: "MONITORING",
+        summary:
+          "Pemantauan ketersediaan perangkat secara terpusat, koneksi tunnel privat, layanan streaming CCTV, serta pengelolaan armada perangkat lapangan.",
+        deliverables: ["Monitoring host & jaringan dengan Checkmk", "Akses privat terenkripsi via WireGuard", "Provisioning armada e-Kiosk (Headwind MDM) & MediaMTX"],
+        stack: ["Checkmk CE", "WireGuard", "Headwind MDM", "MediaMTX"],
+      },
+      {
+        name: "CI/CD & otomatisasi rilis",
+        tag: "DELIVERY",
+        summary:
+          "Pipeline deployment otomatis agar pembaruan aplikasi berlangsung konsisten tanpa downtime panjang, lengkap dengan dokumentasi operasional yang jelas.",
+        deliverables: ["Workflow GitHub Actions multi-job", "Strategi atomic release & rollback rapi", "Dokumentasi & runbook instalasi replikatif"],
+        stack: ["GitHub Actions", "Atomic Release", "Git", "Linux Scripting"],
+      },
+      {
+        name: "Keamanan aplikasi & tata kelola TI",
+        tag: "SECURITY",
+        summary:
+          "Penerapan enkripsi data, autentikasi berlapis, latihan pengujian celah keamanan web, serta dukungan dokumentasi keberlangsungan layanan TI.",
+        deliverables: ["Enkripsi AES-256-GCM, TOTP 2FA, & OAuth 2.0", "Pengujian dasar SQL Injection & XSS (Kali Linux)", "Dokumentasi DRP, BCP, & audit SI/TI"],
+        stack: ["AES-256-GCM", "TOTP 2FA", "Google OAuth 2.0", "Kali Linux", "DRP / BCP"],
+      },
+    ] as ServiceItem[],
+  },
+  toolsSection: {
+    title: "Tools & teknologi",
+    summary:
+      "Perangkat lunak, bahasa, layanan server, dan perkakas jaringan yang pernah saya gunakan di proyek nyata maupun operasional lapangan.",
+    allLabel: "Semua",
+    categories: {
+      backend: "Backend",
+      infra: "Infrastruktur",
+      network: "Jaringan & Monitoring",
+      database: "Basis Data",
+      frontend: "Frontend",
+      devops: "DevOps & Keamanan",
+    },
   },
   experience: {
     title: "Pengalaman",
+    stationPrefix: "STA",
+    photoLabel: "Pilih foto dokumentasi",
+    tracks: {
+      all: "Semua",
+      infra: "Infrastruktur & Lapangan",
+      web: "Web Freelance",
+      campus: "Kampus & Komunitas",
+    },
     items: [
       {
-        place: "Otorita Ibu Kota Nusantara (OIKN)",
-        role: "Smart Infrastructure Intern",
-        period: "Juli – Desember 2026",
+        place: "Himpunan Mahasiswa Sistem Informasi (HMSI) ITK",
+        shortPlace: "HMSI ITK",
+        role: "Staf Departemen Pengembangan Sumber Daya Mahasiswa (PSDM) · Kabinet Istanava",
+        period: "Juli 2024 – Mei 2025",
+        year: "2024–25",
+        track: "campus",
         summary:
-          "Mengembangkan backend dan deployment SIGAP, mengoordinasikan provisioning Headwind MDM pada 44 e-Kiosk, mendukung monitoring jaringan Checkmk & WireGuard, survei konektivitas WiFiman/G-NetTrack Lite, serta dokumentasi DRP, BCP, dan audit SI/TI.",
+          "Berperan sebagai staf Departemen Pengembangan Sumber Daya Mahasiswa (PSDM) HMSI ITK Kabinet Istanava dalam mendukung program kaderisasi, pengembangan kapasitas, dan pembinaan mahasiswa Sistem Informasi.",
+        highlights: [
+          "Mendukung perencanaan dan pelaksanaan program pengembangan sumber daya mahasiswa",
+          "Berkoordinasi lintas departemen untuk kegiatan pembinaan, kaderisasi, dan kolaborasi internal HMSI ITK",
+        ],
+        photos: [
+          {
+            src: "/foto/hmsi-istanava.webp",
+            alt: "Fikri mengenakan seragam resmi Himpunan Mahasiswa Sistem Informasi (HMSI) ITK",
+            caption: "Staf Departemen PSDM · Kabinet Istanava",
+            position: "50% 42%",
+          },
+        ],
       },
       {
-        place: "PT Berca Hardayaperkasa",
-        role: "National Support Associate",
-        period: "Juni 2025 – Desember 2026",
+        place: "Studi Ekskursi Sistem Informasi 2025",
+        shortPlace: "Studi Ekskursi",
+        role: "Ketua Pelaksana",
+        period: "Oktober 2024 – Oktober 2025",
+        year: "2024–25",
+        track: "campus",
         summary:
-          "Technical liaison dan field support untuk klien korporasi dan BUMN di Kalimantan Timur: instalasi fisik perangkat, penarikan & terminasi kabel LAN, konfigurasi switch/router/access point, pengujian go-live, serta preventive maintenance.",
-        photo: {
-          src: "/foto/berca.webp",
-          alt: "Fikri di samping rak jaringan saat bertugas untuk PT Berca Hardayaperkasa",
-        },
+          "Memimpin perencanaan dan koordinasi kegiatan Studi Ekskursi Sistem Informasi 2025 mulai dari koordinasi panitia dan mitra, kebutuhan teknis dan logistik, hingga evaluasi pelaksanaan.",
+        highlights: [
+          "Memimpin perencanaan kegiatan serta koordinasi lintas panitia dan mitra",
+          "Mengelola kebutuhan teknis, logistik operasional, dan evaluasi pelaksanaan kegiatan",
+        ],
+        photos: [
+          {
+            src: "/foto/sesi-rombongan.webp",
+            alt: "Foto bersama rombongan Studi Ekskursi Sistem Informasi 2025 di gedung Otorita IKN",
+            caption: "Rombongan SESI 2025 di Otorita IKN",
+            position: "50% 52%",
+            wide: true,
+          },
+          {
+            src: "/foto/sesi-2.webp",
+            alt: "Fikri mengenakan kemeja HMSI saat kunjungan Studi Ekskursi di gedung Otorita IKN",
+            caption: "Kunjungan instansi ke Otorita IKN",
+            position: "50% 42%",
+          },
+        ],
       },
       {
-        place: "Google Student Ambassador",
-        role: "Ambassador (Batch 2)",
-        period: "2026",
+        place: "IEEE ITK Student Branch",
+        shortPlace: "IEEE ITK",
+        role: "Kepala Departemen Hubungan Luar",
+        period: "Desember 2024 – Desember 2025",
+        year: "2024–25",
+        track: "campus",
         summary:
-          "Menyelenggarakan edukasi teknologi AI bagi mahasiswa, termasuk sesi “Gemini & Google AI 101: Fondasi AI untuk Mahasiswa Sistem Informasi” (24 Oktober 2026).",
-      },
-      {
-        place: "SMK Negeri 5 Samarinda",
-        role: "Web Developer (Lepas)",
-        period: "Januari – Februari 2026",
-        summary:
-          "Membangun website profil resmi sekolah dengan Laravel dan Filament (tercatat sebagai Hak Cipta Program Komputer) serta sistem presensi QR dan integrasi Fingerspot.",
-      },
-      {
-        place: "SALUT UT Samarinda",
-        role: "Web Developer (Lepas)",
-        period: "November – Desember 2025",
-        summary:
-          "Membangun portal profil, berita, dan dashboard PMB dengan Laravel dan Filament lengkap dengan verifikasi berkas serta pemantauan status pendaftar.",
+          "Memimpin fungsi hubungan luar organisasi serta mengelola komunikasi dan koordinasi dengan pihak eksternal, organisasi mitra, dan calon kolaborator.",
+        highlights: [
+          "Memimpin komunikasi eksternal, koordinasi mitra, dan relasi calon kolaborator",
+          "Melaksanakan outreach, tindak lanjut kerja sama, serta representasi organisasi",
+        ],
+        photos: [
+          {
+            src: "/foto/ieee-itk-bendera.webp",
+            alt: "Fikri bersama pengurus dan bendera resmi IEEE ITK Student Branch",
+            caption: "Pengurus IEEE ITK Student Branch",
+            position: "50% 62%",
+          },
+          {
+            src: "/foto/ieee-itk-exchange.webp",
+            alt: "Fikri dan tim pada kegiatan kolaborasi Campus Exchange IEEE ITK",
+            caption: "Kolaborasi program Campus Exchange",
+            position: "50% 46%",
+          },
+          {
+            src: "/foto/ieee-itk-jaket.webp",
+            alt: "Fikri mengenakan jaket resmi IEEE ITK bertuliskan Shape The Future",
+            caption: "Jaket resmi IEEE ITK · Shape The Future",
+            position: "50% 40%",
+          },
+        ],
       },
       {
         place: "Institut Teknologi Kalimantan",
+        shortPlace: "Asdos ITK",
         role: "Asisten Dosen Keamanan Sistem Informasi",
-        period: "Pengalaman akademik",
+        period: "Januari – Desember 2025",
+        year: "2025",
+        track: "campus",
         summary:
           "Mendukung asistensi mata kuliah Keamanan Sistem Informasi, menyusun rubrik penilaian berbobot di Excel, dan membuat sistem penjadwalan asistensi terintegrasi Google Calendar.",
+        highlights: [
+          "Asisten Dosen mata kuliah Keamanan Sistem Informasi",
+          "Rubrik penilaian berbobot & sistem booking asistensi terintegrasi Google Calendar",
+        ],
+        photos: [
+          {
+            src: "/foto/asisten-dosen.webp",
+            alt: "Fikri mengajar di depan papan tulis saat sesi asistensi mahasiswa ITK",
+            caption: "Sesi asistensi di kelas ITK",
+            position: "30% 30%",
+            wide: true,
+          },
+        ],
       },
       {
-        place: "IEEE ITK Student Branch & Studi Ekskursi SI",
-        role: "Kepala Departemen Hubungan Luar & Ketua Pelaksana",
-        period: "Oktober 2024 – Desember 2025",
+        place: "PT Berca Hardayaperkasa",
+        shortPlace: "PT Berca",
+        role: "National Support Associate",
+        period: "Juni 2025 – Desember 2026",
+        year: "2025–26",
+        track: "infra",
         summary:
-          "Memimpin komunikasi mitra eksternal dan outreach di IEEE ITK Student Branch (Des 2024 – Des 2025) serta perencanaan teknis dan logistik Studi Ekskursi Sistem Informasi 2025.",
+          "Technical liaison dan field support untuk klien korporasi dan BUMN di Kalimantan Timur: instalasi fisik perangkat, penarikan & terminasi kabel LAN, konfigurasi switch/router/access point, pengujian go-live, serta preventive maintenance.",
+        highlights: [
+          "Technical liaison & field support klien korporasi dan BUMN Kalimantan Timur",
+          "Instalasi fisik, terminasi LAN, konfigurasi switch, router, & access point",
+          "Pengujian konektivitas go-live serta preventive maintenance berkala",
+        ],
+        photos: [
+          {
+            src: "/foto/berca.webp",
+            alt: "Fikri di samping rak jaringan saat bertugas untuk PT Berca Hardayaperkasa",
+            caption: "Pengecekan rak jaringan & patch panel",
+            position: "50% 35%",
+          },
+          {
+            src: "/foto/berca-antam.webp",
+            alt: "Fikri saat penugasan field support di Butik Emas Logam Mulia Antam Balikpapan",
+            caption: "Onsite di Butik Emas Antam Balikpapan",
+            position: "45% 42%",
+          },
+        ],
+      },
+      {
+        place: "SALUT UT Samarinda",
+        shortPlace: "SALUT UT",
+        role: "Web Developer (Lepas)",
+        period: "November – Desember 2025",
+        year: "2025",
+        track: "web",
+        summary:
+          "Membangun portal profil, berita, dan dashboard PMB dengan Laravel dan Filament lengkap dengan verifikasi berkas serta pemantauan status pendaftar.",
+        highlights: [
+          "Portal profil, berita, & dashboard penerimaan mahasiswa baru (PMB)",
+          "Alur unggah, verifikasi berkas, dan pantauan status pendaftar via Filament",
+        ],
+      },
+      {
+        place: "SMK Negeri 5 Samarinda",
+        shortPlace: "SMKN 5",
+        role: "Web Developer & Dukungan Teknis Lab",
+        period: "Januari – Februari 2026",
+        year: "2026",
+        track: "web",
+        summary:
+          "Membangun website profil resmi sekolah dengan Laravel dan Filament (tercatat sebagai Hak Cipta Program Komputer), sistem presensi QR + Fingerspot, serta dukungan perakitan dan pemeliharaan perangkat komputer lab.",
+        highlights: [
+          "Website profil sekolah Laravel + Filament (Hak Cipta Program Komputer)",
+          "Sistem presensi QR & Fingerspot dengan verifikasi foto 60 detik",
+          "Pipeline CI/CD 7 job atomic release serta pemeliharaan PC & hardware lab",
+        ],
+        photos: [
+          {
+            src: "/foto/smkn5-rakit.webp",
+            alt: "Fikri memeriksa dan merakit komponen perangkat komputer di ruang lab",
+            caption: "Perakitan & pengecekan PC lab",
+            position: "50% 42%",
+          },
+          {
+            src: "/foto/smkn5-hardware.webp",
+            alt: "Inspeksi dan pemeliharaan komponen internal All-in-One PC",
+            caption: "Inspeksi hardware All-in-One PC",
+            position: "50% 50%",
+          },
+          {
+            src: "/foto/smkn5-lab.webp",
+            alt: "Sesi troubleshooting dan pengujian perangkat komputer bersama tim",
+            caption: "Troubleshooting & pengujian perangkat",
+            position: "42% 45%",
+            wide: true,
+          },
+        ],
+      },
+      {
+        place: "Google Student Ambassador",
+        shortPlace: "Google AI",
+        role: "Ambassador (Batch 2)",
+        period: "2026",
+        year: "2026",
+        track: "campus",
+        summary:
+          "Menyelenggarakan edukasi teknologi AI bagi mahasiswa, termasuk sesi “Gemini & Google AI 101: Fondasi AI untuk Mahasiswa Sistem Informasi” (24 Oktober 2026).",
+        highlights: [
+          "Ambassador Batch 2 untuk literasi dan adopsi praktis AI di kampus",
+          "Penyelenggara sesi Gemini & Google AI 101 untuk mahasiswa Sistem Informasi",
+        ],
+      },
+      {
+        place: "Otorita Ibu Kota Nusantara (OIKN)",
+        shortPlace: "OIKN",
+        role: "Smart Infrastructure Intern",
+        period: "Juli – Desember 2026",
+        year: "2026",
+        track: "infra",
+        summary:
+          "Mengembangkan backend dan deployment SIGAP, mengoordinasikan provisioning Headwind MDM pada 44 e-Kiosk, mendukung monitoring jaringan Checkmk & WireGuard, survei konektivitas WiFiman/G-NetTrack Lite, serta dokumentasi DRP, BCP, dan audit SI/TI.",
+        highlights: [
+          "Backend Go Fiber & deployment SIGAP dengan QR AES-256-GCM",
+          "Provisioning Headwind MDM pada 44 unit perangkat e-Kiosk",
+          "Monitoring Checkmk & WireGuard, survei WiFiman/G-NetTrack, serta DRP/BCP",
+        ],
+        photos: [
+          {
+            src: "/foto/magang-ikn-basuki.webp",
+            alt: "Fikri dan rekan magang OIKN berfoto bersama Kepala Otorita IKN Basuki Hadimuljono",
+            caption: "Bersama Kepala OIKN (Basuki Hadimuljono)",
+            position: "48% 26%",
+          },
+          {
+            src: "/foto/magang-ikn-istana.webp",
+            alt: "Fikri di halaman depan Istana Negara Ibu Kota Nusantara",
+            caption: "Istana Negara Ibu Kota Nusantara",
+            position: "55% 48%",
+          },
+          {
+            src: "/foto/magang-ikn-kantor.webp",
+            alt: "Suasana kerja bersama Tim Smart Infrastructure di kantor Otorita IKN",
+            caption: "Ruang kerja Tim Smart Infrastructure",
+            position: "50% 48%",
+          },
+          {
+            src: "/foto/magang-ikn-tim.webp",
+            alt: "Foto bersama rombongan peserta magang OIKN di tangga Istana Negara",
+            caption: "Rombongan peserta magang OIKN",
+            position: "50% 56%",
+          },
+        ],
       },
     ] as ExperienceItem[],
   },
@@ -463,29 +810,6 @@ const id = {
         detail: "Pemrograman Web, JavaScript, SQL, Fundamental Network Computer, Cyber Security",
       },
     ] as CertificationItem[],
-    skillsTitle: "Keahlian teknis",
-    skills: [
-      {
-        group: "Jaringan & Field Support",
-        items: ["MikroTik RouterOS", "LAN / VLAN", "Switch & AP", "WiFiman", "G-NetTrack Lite"],
-      },
-      {
-        group: "Infrastruktur & Ops",
-        items: ["Linux / Ubuntu", "Docker", "Nginx", "VPS", "Checkmk", "WireGuard", "Headwind MDM", "Cloudflare"],
-      },
-      {
-        group: "Backend & Basis Data",
-        items: ["Go", "Go Fiber", "Laravel", "Filament", "REST API", "PostgreSQL", "MySQL", "Prisma"],
-      },
-      {
-        group: "Frontend & Otomatisasi",
-        items: ["Next.js", "TypeScript", "Tailwind CSS", "Git", "GitHub Actions"],
-      },
-      {
-        group: "Keamanan & Tata Kelola",
-        items: ["AES-256-GCM", "Google OAuth 2.0", "Kali Linux", "SQLi / XSS Testing", "DRP & BCP"],
-      },
-    ],
   },
   beyond: {
     title: "Di luar kerja",
@@ -519,6 +843,7 @@ const en: Dictionary = {
   menuLabel: "Toggle navigation menu",
   nav: {
     projects: "Projects",
+    tools: "Tools",
     experience: "Experience",
     about: "About",
     contact: "Contact",
@@ -748,76 +1073,320 @@ const en: Dictionary = {
     items: [
       {
         name: "Backend & API engineering",
+        tag: "API & DATA",
         summary:
-          "Relational schema design, Go Fiber and Laravel REST APIs, secure authentication, and maintainable production services.",
+          "Relational database modeling, structured REST APIs, multi-role authentication, and maintainable backend services built for production workloads.",
+        deliverables: ["PostgreSQL & MySQL schema architecture", "Go Fiber, Laravel, & FastAPI REST APIs", "Auth, RBAC, & third-party hardware/API integrations"],
+        stack: ["Go Fiber", "Laravel", "FastAPI", "PostgreSQL", "MySQL"],
       },
       {
-        name: "Infrastructure, networking & servers",
+        name: "Networking & field engineering",
+        tag: "NETWORKING",
         summary:
-          "Linux/Ubuntu VPS administration, Docker, Nginx, MikroTik routing/switching, Checkmk monitoring, WireGuard, and Cloudflare.",
+          "MikroTik routing and switching (MTCRE, MTCNA), RouterOS API automation, on-site network hardware rollout, and go-live connectivity validation.",
+        deliverables: ["Routing, VLANs, & automated bandwidth control", "Switch, router, AP setup, & LAN cabling", "Connectivity surveys & preventive maintenance"],
+        stack: ["MikroTik RouterOS", "MTCRE / MTCNA", "VLAN", "WiFiman", "G-NetTrack Lite"],
       },
       {
-        name: "Release automation & security",
+        name: "Linux servers & containers",
+        tag: "LINUX & OPS",
         summary:
-          "GitHub Actions CI/CD pipelines with atomic releases, data encryption, service hardening, and foundational web security testing.",
+          "End-to-end Ubuntu VPS administration: HTTPS reverse proxies, Docker Compose service isolation, background workers, and Cloudflare edge protection.",
+        deliverables: ["Ubuntu VPS provisioning & service hardening", "Nginx, Caddy 2, & Cloudflare edge routing", "Docker Compose stacks & Celery/Redis workers"],
+        stack: ["Ubuntu Linux", "Docker", "Nginx", "Caddy 2", "Cloudflare", "Redis"],
       },
-    ],
+      {
+        name: "Observability & smart infra",
+        tag: "MONITORING",
+        summary:
+          "Centralized device availability monitoring, encrypted private tunnels, live CCTV streaming pipelines, and field fleet device management.",
+        deliverables: ["Host & network monitoring with Checkmk", "Private encrypted monitoring access via WireGuard", "e-Kiosk fleet MDM (Headwind) & MediaMTX streaming"],
+        stack: ["Checkmk CE", "WireGuard", "Headwind MDM", "MediaMTX"],
+      },
+      {
+        name: "CI/CD & release automation",
+        tag: "DELIVERY",
+        summary:
+          "Automated release pipelines keeping deployments repeatable with minimal downtime, backed by clear operational runbooks.",
+        deliverables: ["Multi-job GitHub Actions pipelines", "Atomic release & clean rollback strategy", "Repeatable deployment & field runbooks"],
+        stack: ["GitHub Actions", "Atomic Release", "Git", "Linux Scripting"],
+      },
+      {
+        name: "App security & IT governance",
+        tag: "SECURITY",
+        summary:
+          "Data encryption, layered authentication, foundational web vulnerability testing, and IT service continuity documentation.",
+        deliverables: ["AES-256-GCM encryption, TOTP 2FA, & OAuth 2.0", "Foundational SQLi & XSS testing (Kali Linux)", "DRP, BCP, & IT audit documentation"],
+        stack: ["AES-256-GCM", "TOTP 2FA", "Google OAuth 2.0", "Kali Linux", "DRP / BCP"],
+      },
+    ] as ServiceItem[],
+  },
+  toolsSection: {
+    title: "Tools & technologies",
+    summary:
+      "Languages, frameworks, server infrastructure, and network engineering tools I have used across production systems and field operations.",
+    allLabel: "All",
+    categories: {
+      backend: "Backend",
+      infra: "Infrastructure",
+      network: "Networking & Monitoring",
+      database: "Databases",
+      frontend: "Frontend",
+      devops: "DevOps & Security",
+    },
   },
   experience: {
     title: "Experience",
+    stationPrefix: "STA",
+    photoLabel: "Select documentation photo",
+    tracks: {
+      all: "All",
+      infra: "Infra & Field",
+      web: "Freelance Web",
+      campus: "Campus & Community",
+    },
     items: [
       {
-        place: "Nusantara Capital Authority (OIKN)",
-        role: "Smart Infrastructure Intern",
-        period: "July – December 2026",
+        place: "Information Systems Student Association (HMSI) ITK",
+        shortPlace: "HMSI ITK",
+        role: "Staff, Student Resource Development Department (PSDM) · Istanava Cabinet",
+        period: "July 2024 – May 2025",
+        year: "2024–25",
+        track: "campus",
         summary:
-          "Contributed to SIGAP backend and deployment, coordinated Headwind MDM provisioning across 44 e-Kiosks, supported Checkmk & WireGuard network monitoring, conducted WiFiman/G-NetTrack Lite site surveys, and supported DRP, BCP, and IT audit documentation.",
+          "Served as a staff member in the Student Resource Development (PSDM) Department of HMSI ITK's Istanava Cabinet, supporting member development, onboarding, and capacity-building initiatives for Information Systems students.",
+        highlights: [
+          "Supported planning and execution of student capacity-building and resource development programs",
+          "Collaborated across departments on internal mentoring, onboarding, and HMSI ITK initiatives",
+        ],
+        photos: [
+          {
+            src: "/foto/hmsi-istanava.webp",
+            alt: "Fikri wearing the official HMSI ITK student association shirt",
+            caption: "PSDM Department Staff · Istanava Cabinet",
+            position: "50% 42%",
+          },
+        ],
       },
       {
-        place: "PT Berca Hardayaperkasa",
-        role: "National Support Associate",
-        period: "June 2025 – December 2026",
+        place: "IS Study Excursion 2025",
+        shortPlace: "Study Excursion",
+        role: "Event Chair",
+        period: "October 2024 – October 2025",
+        year: "2024–25",
+        track: "campus",
         summary:
-          "Technical liaison and field support for corporate and state-owned enterprise clients across East Kalimantan: hardware mounting, LAN cabling/termination, switch/router/AP configuration, go-live validation, and preventive maintenance.",
-        photo: {
-          src: "/foto/berca.webp",
-          alt: "Fikri beside a network rack while working for PT Berca Hardayaperkasa",
-        },
+          "Led end-to-end planning and coordination for the Information Systems Study Excursion 2025, covering committee and partner alignment, technical logistics, and post-event evaluation.",
+        highlights: [
+          "Directed overall event planning alongside committee and external partner coordination",
+          "Managed technical readiness, field logistics, and post-activity execution reviews",
+        ],
+        photos: [
+          {
+            src: "/foto/sesi-rombongan.webp",
+            alt: "IS Study Excursion 2025 delegation group photo at OIKN",
+            caption: "SESI 2025 Delegation at OIKN",
+            position: "50% 52%",
+            wide: true,
+          },
+          {
+            src: "/foto/sesi-2.webp",
+            alt: "Fikri in HMSI uniform during the Study Excursion visit to OIKN",
+            caption: "Institutional Visit to OIKN",
+            position: "50% 42%",
+          },
+        ],
       },
       {
-        place: "Google Student Ambassador",
-        role: "Ambassador (Batch 2)",
-        period: "2026",
+        place: "IEEE ITK Student Branch",
+        shortPlace: "IEEE ITK",
+        role: "Head of External Relations",
+        period: "December 2024 – December 2025",
+        year: "2024–25",
+        track: "campus",
         summary:
-          "Organized campus AI education initiatives, including “Gemini & Google AI 101: AI Foundations for Information Systems Students” (October 24, 2026).",
-      },
-      {
-        place: "SMK Negeri 5 Samarinda",
-        role: "Freelance Web Developer",
-        period: "January – February 2026",
-        summary:
-          "Built the school's official profile website with Laravel and Filament (registered software copyright) alongside the QR & Fingerspot attendance system.",
-      },
-      {
-        place: "SALUT UT Samarinda",
-        role: "Freelance Web Developer",
-        period: "November – December 2025",
-        summary:
-          "Built the profile site, news portal, and new-student admissions dashboard with Laravel and Filament, including document verification and applicant tracking.",
+          "Led external relations for the student branch, managing communication and coordination with external institutions, partner organizations, and prospective collaborators.",
+        highlights: [
+          "Directed external communications, partner coordination, and collaborator outreach",
+          "Managed partnership follow-ups and organizational representation across programs",
+        ],
+        photos: [
+          {
+            src: "/foto/ieee-itk-bendera.webp",
+            alt: "Fikri with IEEE ITK Student Branch officers and official banners",
+            caption: "IEEE ITK Student Branch Officers",
+            position: "50% 62%",
+          },
+          {
+            src: "/foto/ieee-itk-exchange.webp",
+            alt: "Fikri and teammates during the IEEE ITK Campus Exchange program",
+            caption: "Campus Exchange Collaboration",
+            position: "50% 46%",
+          },
+          {
+            src: "/foto/ieee-itk-jaket.webp",
+            alt: "Fikri wearing the official IEEE ITK Shape The Future jacket",
+            caption: "Official IEEE ITK Jacket · Shape The Future",
+            position: "50% 40%",
+          },
+        ],
       },
       {
         place: "Institut Teknologi Kalimantan",
+        shortPlace: "ITK TA",
         role: "Teaching Assistant — Information System Security",
-        period: "Academic experience",
+        period: "January – December 2025",
+        year: "2025",
+        track: "campus",
         summary:
           "Assisted students in Information System Security, designed weighted Excel grading rubrics, and created a Google Calendar booking workflow for lab sessions.",
+        highlights: [
+          "Teaching Assistant for Information System Security",
+          "Weighted grading rubrics & Google Calendar-integrated lab booking workflow",
+        ],
+        photos: [
+          {
+            src: "/foto/asisten-dosen.webp",
+            alt: "Fikri teaching in front of a whiteboard during an ITK student assistant session",
+            caption: "ITK Classroom Lab Session",
+            position: "30% 30%",
+            wide: true,
+          },
+        ],
       },
       {
-        place: "IEEE ITK Student Branch & IS Study Excursion",
-        role: "Head of External Relations & Event Chair",
-        period: "October 2024 – December 2025",
+        place: "PT Berca Hardayaperkasa",
+        shortPlace: "PT Berca",
+        role: "National Support Associate",
+        period: "June 2025 – December 2026",
+        year: "2025–26",
+        track: "infra",
         summary:
-          "Led external partnerships and outreach for IEEE ITK Student Branch (Dec 2024 – Dec 2025) and directed technical/logistical coordination for Information Systems Study Excursion 2025.",
+          "Technical liaison and field support for corporate and state-owned enterprise clients across East Kalimantan: hardware mounting, LAN cabling/termination, switch/router/AP configuration, go-live validation, and preventive maintenance.",
+        highlights: [
+          "Technical liaison & field support for corporate and SOE clients in East Kalimantan",
+          "Hardware mounting, LAN termination, and switch, router & AP configuration",
+          "Go-live connectivity validation and scheduled preventive maintenance",
+        ],
+        photos: [
+          {
+            src: "/foto/berca.webp",
+            alt: "Fikri beside a network rack while working for PT Berca Hardayaperkasa",
+            caption: "Network Rack Setup & Verification",
+            position: "50% 35%",
+          },
+          {
+            src: "/foto/berca-antam.webp",
+            alt: "Fikri on field support assignment at Butik Emas Antam Balikpapan",
+            caption: "On-Site Support at Antam Balikpapan",
+            position: "45% 42%",
+          },
+        ],
+      },
+      {
+        place: "SALUT UT Samarinda",
+        shortPlace: "SALUT UT",
+        role: "Freelance Web Developer",
+        period: "November – December 2025",
+        year: "2025",
+        track: "web",
+        summary:
+          "Built the profile site, news portal, and new-student admissions dashboard with Laravel and Filament, including document verification and applicant tracking.",
+        highlights: [
+          "Information portal, newsroom, and new-student admissions (PMB) dashboard",
+          "Document upload, verification, and applicant status tracking via Filament",
+        ],
+      },
+      {
+        place: "SMK Negeri 5 Samarinda",
+        shortPlace: "SMKN 5",
+        role: "Web Developer & Lab Tech Support",
+        period: "January – February 2026",
+        year: "2026",
+        track: "web",
+        summary:
+          "Built the school's official profile website with Laravel and Filament (registered software copyright), developed the QR & Fingerspot attendance system, and assisted with lab PC assembly and hardware maintenance.",
+        highlights: [
+          "Official school website with Laravel + Filament (registered software copyright)",
+          "QR & Fingerspot attendance platform with 60-second photo verification",
+          "7-job atomic CI/CD pipeline plus hands-on lab PC maintenance",
+        ],
+        photos: [
+          {
+            src: "/foto/smkn5-rakit.webp",
+            alt: "Fikri assembling and inspecting lab PC hardware",
+            caption: "Lab PC Assembly & Diagnostics",
+            position: "50% 42%",
+          },
+          {
+            src: "/foto/smkn5-hardware.webp",
+            alt: "Internal hardware inspection of an All-in-One desktop unit",
+            caption: "All-in-One Hardware Inspection",
+            position: "50% 50%",
+          },
+          {
+            src: "/foto/smkn5-lab.webp",
+            alt: "Hardware troubleshooting and testing session with teammates",
+            caption: "Team Hardware Troubleshooting",
+            position: "42% 45%",
+            wide: true,
+          },
+        ],
+      },
+      {
+        place: "Google Student Ambassador",
+        shortPlace: "Google AI",
+        role: "Ambassador (Batch 2)",
+        period: "2026",
+        year: "2026",
+        track: "campus",
+        summary:
+          "Organized campus AI education initiatives, including “Gemini & Google AI 101: AI Foundations for Information Systems Students” (October 24, 2026).",
+        highlights: [
+          "Batch 2 Ambassador driving campus AI literacy and practical adoption",
+          "Hosted Gemini & Google AI 101 session for Information Systems students",
+        ],
+      },
+      {
+        place: "Nusantara Capital Authority (OIKN)",
+        shortPlace: "OIKN",
+        role: "Smart Infrastructure Intern",
+        period: "July – December 2026",
+        year: "2026",
+        track: "infra",
+        summary:
+          "Contributed to SIGAP backend and deployment, coordinated Headwind MDM provisioning across 44 e-Kiosks, supported Checkmk & WireGuard network monitoring, conducted WiFiman/G-NetTrack Lite site surveys, and supported DRP, BCP, and IT audit documentation.",
+        highlights: [
+          "Go Fiber backend & deployment for SIGAP with AES-256-GCM QR codes",
+          "Headwind MDM fleet provisioning across 44 e-Kiosk units",
+          "Checkmk & WireGuard monitoring, WiFiman/G-NetTrack surveys, and DRP/BCP",
+        ],
+        photos: [
+          {
+            src: "/foto/magang-ikn-basuki.webp",
+            alt: "Fikri and fellow OIKN interns with OIKN Head Basuki Hadimuljono",
+            caption: "With OIKN Head Basuki Hadimuljono",
+            position: "48% 26%",
+          },
+          {
+            src: "/foto/magang-ikn-istana.webp",
+            alt: "Fikri in front of the Nusantara State Palace",
+            caption: "State Palace, Nusantara Capital",
+            position: "55% 48%",
+          },
+          {
+            src: "/foto/magang-ikn-kantor.webp",
+            alt: "Working alongside the Smart Infrastructure team at OIKN offices",
+            caption: "Smart Infrastructure Team Workspace",
+            position: "50% 48%",
+          },
+          {
+            src: "/foto/magang-ikn-tim.webp",
+            alt: "OIKN internship cohort on the steps of the Nusantara State Palace",
+            caption: "OIKN Internship Cohort",
+            position: "50% 56%",
+          },
+        ],
       },
     ] as ExperienceItem[],
   },
@@ -861,29 +1430,6 @@ const en: Dictionary = {
         detail: "Web Development, JavaScript, SQL, Computer Networking, Cyber Security",
       },
     ] as CertificationItem[],
-    skillsTitle: "Technical skills",
-    skills: [
-      {
-        group: "Networking & Field Support",
-        items: ["MikroTik RouterOS", "LAN / VLAN", "Switch & AP", "WiFiman", "G-NetTrack Lite"],
-      },
-      {
-        group: "Infrastructure & Ops",
-        items: ["Linux / Ubuntu", "Docker", "Nginx", "VPS", "Checkmk", "WireGuard", "Headwind MDM", "Cloudflare"],
-      },
-      {
-        group: "Backend & Databases",
-        items: ["Go", "Go Fiber", "Laravel", "Filament", "REST API", "PostgreSQL", "MySQL", "Prisma"],
-      },
-      {
-        group: "Frontend & Automation",
-        items: ["Next.js", "TypeScript", "Tailwind CSS", "Git", "GitHub Actions"],
-      },
-      {
-        group: "Security & Governance",
-        items: ["AES-256-GCM", "Google OAuth 2.0", "Kali Linux", "SQLi / XSS Testing", "DRP & BCP"],
-      },
-    ],
   },
   beyond: {
     title: "Outside work",

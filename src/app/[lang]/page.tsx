@@ -2,20 +2,20 @@ import {
   ArrowRightIcon,
   ArrowUpIcon,
   ArrowUpRightIcon,
-  BrowserIcon,
   CertificateIcon,
   DownloadSimpleIcon,
-  HardDrivesIcon,
   MapPinIcon,
-  ShieldCheckIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { notFound } from "next/navigation";
+import { CapabilitiesShowcase } from "@/components/capabilities-showcase";
 import { ContactLinks } from "@/components/contact-links";
+import { ExperienceShowcase } from "@/components/experience-showcase";
 import { InfraShowcase } from "@/components/infra-showcase";
 import { PhotoCarousel } from "@/components/photo-carousel";
 import { PointerFx } from "@/components/pointer-fx";
 import { ProjectFan } from "@/components/project-fan";
 import { SiteHeader } from "@/components/site-header";
+import { ToolsShowcase } from "@/components/tools-showcase";
 import { buttonVariants } from "@/components/ui/button";
 import { dictionaries, isLocale, site } from "@/content/profile";
 import { cn } from "@/lib/utils";
@@ -24,7 +24,6 @@ const container = "mx-auto w-full max-w-[112rem] px-5 sm:px-8 lg:px-12";
 const section = cn(container, "scroll-mt-28 py-16 md:py-24");
 const heading = "text-3xl font-semibold tracking-tighter sm:text-4xl md:text-5xl";
 const cta = "h-12 rounded-xl px-6 text-base";
-const serviceIcons = [BrowserIcon, HardDrivesIcon, ShieldCheckIcon];
 
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -147,60 +146,24 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
 
         <section className={section}>
           <h2 className={heading}>{t.services.title}</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {t.services.items.map((item, i) => {
-              const Icon = serviceIcons[i];
-              return (
-                <div
-                  key={item.name}
-                  data-spot
-                  className="surface spot lift rounded-3xl bg-card p-7"
-                >
-                  <span className="icon-tile" aria-hidden="true">
-                    <Icon weight="duotone" className="size-7" />
-                  </span>
-                  <h3 className="mt-6 text-xl font-semibold">{item.name}</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{item.summary}</p>
-                </div>
-              );
-            })}
-          </div>
+          <CapabilitiesShowcase items={t.services.items} />
         </section>
 
-        <section id="experience" className={cn(section, "grid items-start gap-12 lg:grid-cols-[1fr_2fr]")}>
-          <h2 className={cn(heading, "lg:sticky lg:top-28")}>{t.experience.title}</h2>
-          <ol className="rail space-y-5 pl-8">
-            {t.experience.items.map((item) => (
-              <li
-                key={item.place}
-                data-spot
-                className={cn(
-                  "rail-item surface spot rounded-2xl bg-card p-6",
-                  item.photo && "grid gap-5 sm:grid-cols-[1fr_10rem] sm:items-start",
-                )}
-              >
-                <div>
-                  <h3 className="text-lg font-semibold">{item.place}</h3>
-                  <p className="mt-0.5 text-sm font-medium text-primary tabular-nums">
-                    {[item.role, item.period].filter(Boolean).join(" · ")}
-                  </p>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{item.summary}</p>
-                </div>
-                {item.photo && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={item.photo.src}
-                    alt={item.photo.alt}
-                    loading="lazy"
-                    decoding="async"
-                    width={720}
-                    height={960}
-                    className="-order-1 aspect-[4/3] w-full rounded-xl border object-cover object-[50%_35%] sm:order-none sm:aspect-[3/4]"
-                  />
-                )}
-              </li>
-            ))}
-          </ol>
+        <section id="tools" className={section}>
+          <h2 className={heading}>{t.toolsSection.title}</h2>
+          <ToolsShowcase labels={t.toolsSection} />
+        </section>
+
+        <section id="experience" className={section}>
+          <h2 className={heading}>{t.experience.title}</h2>
+          <ExperienceShowcase
+            items={t.experience.items}
+            labels={{
+              tracks: t.experience.tracks,
+              stationPrefix: t.experience.stationPrefix,
+              photoLabel: t.experience.photoLabel,
+            }}
+          />
         </section>
 
         <section id="about" className={cn(section, "grid items-start gap-12 lg:grid-cols-2 lg:gap-14")}>
@@ -212,11 +175,18 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
               </p>
             ))}
 
-            <div className="mt-10">
+            <div className="mt-9">
+              <h3 className="text-lg font-semibold">{t.beyond.title}</h3>
+              <p className="mt-2 max-w-[65ch] leading-relaxed text-muted-foreground">{t.beyond.body}</p>
+            </div>
+          </div>
+
+          <div className="space-y-6 self-start">
+            <div className="surface rounded-3xl bg-card p-7 md:p-8">
               <h3 className="text-xl font-semibold tracking-tight">{t.about.educationTitle}</h3>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-5 divide-y">
                 {t.about.education.map((edu) => (
-                  <li key={edu.school} className="surface rounded-2xl bg-card px-5 py-4">
+                  <li key={edu.school} className="py-3.5 first:pt-0 last:pb-0">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-semibold">{edu.school}</span>
                       <span className="font-mono text-xs text-primary tabular-nums">{edu.period}</span>
@@ -227,13 +197,6 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
               </ul>
             </div>
 
-            <div className="mt-9">
-              <h3 className="text-lg font-semibold">{t.beyond.title}</h3>
-              <p className="mt-2 max-w-[65ch] leading-relaxed text-muted-foreground">{t.beyond.body}</p>
-            </div>
-          </div>
-
-          <div className="space-y-6 self-start">
             <div className="surface rounded-3xl bg-card p-7 md:p-8">
               <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
                 <CertificateIcon aria-hidden="true" weight="duotone" className="size-6 text-primary" />
@@ -262,27 +225,6 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div className="surface rounded-3xl bg-card p-7 md:p-8">
-              <h3 className="text-xl font-semibold tracking-tight">{t.about.skillsTitle}</h3>
-              <dl className="mt-5 space-y-5">
-                {t.about.skills.map((skill) => (
-                  <div key={skill.group}>
-                    <dt className="text-sm font-semibold">{skill.group}</dt>
-                    <dd className="mt-2 flex flex-wrap gap-2">
-                      {skill.items.map((name) => (
-                        <span
-                          key={name}
-                          className="rounded-lg border bg-muted px-3 py-1 font-mono text-xs"
-                        >
-                          {name}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </div>
         </section>

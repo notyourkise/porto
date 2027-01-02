@@ -19,7 +19,7 @@ type Props = {
   nav: Dictionary["nav"];
 };
 
-const sectionIds = ["projects", "experience", "about", "contact"] as const;
+const sectionIds = ["projects", "tools", "experience", "about", "contact"] as const;
 
 export function SiteHeader({
   shortName,
@@ -37,6 +37,7 @@ export function SiteHeader({
 
   const links = [
     { id: "projects", label: nav.projects },
+    { id: "tools", label: nav.tools },
     { id: "experience", label: nav.experience },
     { id: "about", label: nav.about },
     { id: "contact", label: nav.contact },
