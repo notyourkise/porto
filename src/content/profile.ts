@@ -4,21 +4,108 @@ export type Locale = (typeof locales)[number];
 export const isLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
 
-/** Isi data di bawah ini. Yang masih kosong tidak ditampilkan di halaman. */
+export type ProjectImage = {
+  src: string;
+  thumb?: string;
+  label: string;
+  alt: string;
+  full?: string;
+};
+
+export type ProjectItem = {
+  name: string;
+  meta: string;
+  summary: string;
+  highlight: string;
+  defaultView?: "preview" | "architecture";
+  flow: string[];
+  stack: string[];
+  link?: {
+    href: string;
+    text: string;
+    note?: string;
+  };
+  images?: ProjectImage[];
+};
+
+export type ExperienceItem = {
+  place: string;
+  role: string;
+  period: string;
+  summary: string;
+  photo?: { src: string; alt: string };
+};
+
+export type OtherProjectItem = {
+  name: string;
+  meta: string;
+  metric: string;
+  summary: string;
+  stack: string[];
+  repoUrl?: string;
+  liveUrl?: string;
+};
+
+export type CertificationItem = {
+  name: string;
+  detail: string;
+  href?: string;
+};
+
 export const site = {
+  url: "https://haikal.zenoba.tech",
   name: "Muhammad Fikri Haikal Ariadma",
   shortName: "Fikri Haikal",
   email: "haikalariadma07@gmail.com",
   github: "https://github.com/notyourkise",
   linkedin: "https://www.linkedin.com/in/fikri-haikal-ariadma",
-  /** Taruh PDF di folder public, lalu isi misalnya "/cv.pdf". */
   cv: "/cv.pdf",
-  /** Foto untuk carousel hero, ditampilkan sesuai urutan. */
+  location: {
+    id: "Balikpapan, Kalimantan Timur",
+    en: "Balikpapan, East Kalimantan, Indonesia",
+  },
+  marqueeTools: [
+    "Linux",
+    "Docker",
+    "Nginx",
+    "MikroTik",
+    "Checkmk",
+    "WireGuard",
+    "Go Fiber",
+    "Laravel",
+    "PostgreSQL",
+    "MySQL",
+    "Next.js",
+    "TypeScript",
+    "Cloudflare",
+    "GitHub Actions",
+    "Headwind MDM",
+  ],
   photos: [
-    { src: "/foto/ikn.jpg", position: "50% 100%", alt: { id: "Fikri di dek pandang dengan kawasan IKN di belakang", en: "Fikri on a viewing deck overlooking the Nusantara capital area" } },
-    { src: "/foto/kampus-taman.jpg", position: "50% 100%", alt: { id: "Fikri beralmamater di taman kampus", en: "Fikri in a university blazer in a campus garden" } },
-    { src: "/foto/kampus-gerbang.jpg", position: "50% 100%", alt: { id: "Fikri beralmamater di depan gedung fakultas", en: "Fikri in a university blazer outside a faculty building" } },
-    { src: "/foto/santai.jpg", position: "75% 50%", alt: { id: "Fikri sedang santai di kebun binatang", en: "Fikri relaxing at a zoo" } },
+    {
+      src: "/foto/ikn.webp",
+      position: "50% 100%",
+      alt: {
+        id: "Fikri di dek pandang dengan kawasan Ibu Kota Nusantara di latar belakang",
+        en: "Fikri on a viewing deck overlooking the Nusantara capital area",
+      },
+    },
+    {
+      src: "/foto/kampus-taman.webp",
+      position: "50% 100%",
+      alt: {
+        id: "Fikri beralmamater Institut Teknologi Kalimantan di taman kampus",
+        en: "Fikri wearing an Institut Teknologi Kalimantan blazer in a campus garden",
+      },
+    },
+    {
+      src: "/foto/kampus-gerbang.webp",
+      position: "50% 100%",
+      alt: {
+        id: "Fikri beralmamater di depan gedung kampus",
+        en: "Fikri in a university blazer outside a campus building",
+      },
+    },
   ],
 };
 
@@ -26,159 +113,395 @@ const id = {
   meta: {
     title: "Muhammad Fikri Haikal Ariadma | Backend & Infrastructure Engineer",
     description:
-      "Portofolio Fikri: backend web, infrastruktur server, deployment, dan keamanan aplikasi.",
+      "Portofolio Muhammad Fikri Haikal Ariadma: backend web (Go Fiber, Laravel), infrastruktur Linux/Docker/Nginx, jaringan MikroTik (MTCRE, MTCNA), dan keamanan aplikasi.",
+    ogLocale: "id_ID",
   },
-  nav: { projects: "Project", experience: "Pengalaman", about: "Tentang", contact: "Kontak", cv: "Unduh CV" },
-  themeLabel: "Ganti tema terang atau gelap",
-  carousel: { label: "Galeri foto", show: "Tampilkan foto" },
-  switchLabel: "Switch to English",
+  skipToContent: "Lewati ke konten utama",
+  navLabel: "Navigasi utama",
+  menuLabel: "Buka atau tutup menu navigasi",
+  nav: {
+    projects: "Project",
+    experience: "Pengalaman",
+    about: "Tentang",
+    contact: "Kontak",
+    cv: "Unduh CV",
+  },
+  themeLabel: {
+    toDark: "Aktifkan tema gelap",
+    toLight: "Aktifkan tema terang",
+  },
+  carousel: {
+    label: "Galeri foto profil",
+    show: "Tampilkan foto",
+    nextHint: "Klik untuk foto berikutnya",
+    of: "dari",
+  },
+  switchLabel: "Ganti bahasa ke English",
+  marqueeLabel: "Teknologi inti yang digunakan",
   hero: {
     role: "Backend & Infrastructure Engineer",
-    summary: "Saya membangun aplikasi backend, lalu menjalankan dan mengamankannya di server.",
+    roles: ["Infrastructure", "DevOps", "Security"],
+    summary:
+      "Saya merancang backend web, mengelola jaringan dan server Linux, serta memastikan layanan berjalan aman dan andal di produksi.",
     primary: "Lihat project",
     secondary: "Hubungi saya",
   },
   projects: {
     title: "Project utama",
-    flow: "Alur sistem",
+    flow: "Alur arsitektur sistem",
+    tabs: {
+      preview: "Pratinjau",
+      architecture: "Arsitektur",
+    },
+    scrollHint: "Arahkan kursor atau gulir pratinjau untuk melihat halaman penuh",
     items: [
       {
-        name: "Zenoba",
-        meta: "Founder & CEO",
-        summary: "Platform belajar infrastruktur IT interaktif untuk siswa SMK TKJ dan pemula, tempat saya menjadi Founder dan CEO. Alurnya: materi, simulasi, lab, tantangan, lalu proyek konsultan. Modul Networking sudah tersedia, bidang lain menyusul.",
-        highlight: "Lab subnetting, VLAN, routing, dan troubleshooting",
-        flow: [],
-        stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Docker"],
-        link: { href: "https://zenoba.tech", text: "Kunjungi zenoba.tech" },
-        images: [{ src: "/projects/zenoba/home.jpg", label: "Beranda", alt: "Beranda Zenoba", full: "/projects/zenoba/full.jpg" }],
-      },
-      {
-        name: "Simpres5",
-        meta: "Tugas akhir · SMKN 5 Samarinda",
-        summary: "Sistem presensi siswa berbasis QR untuk SMKN 5 Samarinda, proyek tugas akhir saya. Petugas mengonfirmasi foto siswa dalam 60 detik, dan sistem peringatan dini menandai siswa yang sering alpa.",
-        highlight: "CI/CD 7 job dengan atomic release",
-        flow: ["GitHub Actions", "Atomic release", "Nginx"],
-        stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "Nginx"],
-        link: { href: "https://simpres5.zenoba.tech/login", text: "Kunjungi Simpres5" },
+        name: "SIGAP",
+        meta: "Magang Otorita IKN · Jul – Des 2026",
+        summary:
+          "Sistem Informasi Gangguan Aset Pusat untuk pencatatan aset digital serta pemantauan dan pemeliharaan CCTV di Tim Smart Infrastructure, Otorita Ibu Kota Nusantara.",
+        highlight: "QR Code terenkripsi AES-256-GCM & streaming MediaMTX",
+        defaultView: "preview" as const,
+        flow: ["Next.js UI", "Go Fiber API", "PostgreSQL", "MediaMTX + Docker"],
+        stack: ["Go Fiber", "Next.js", "PostgreSQL", "MediaMTX", "Docker", "Nginx"],
+        link: {
+          href: "https://nexaspace.site/login",
+          text: "Portal login SIGAP",
+          note: "Akses internal",
+        },
         images: [
-          { src: "/projects/simpres5/login.jpg", thumb: "/projects/simpres5/form.jpg", label: "Halaman masuk", alt: "Halaman masuk Simpres5" },
+          {
+            src: "/projects/sigap/login.webp",
+            thumb: "/projects/sigap/foto.webp",
+            label: "Halaman masuk",
+            alt: "Halaman masuk SIGAP",
+          },
         ],
       },
       {
-        name: "SIGAP",
-        meta: "Magang di Otorita IKN · 2026",
+        name: "Simpres5",
+        meta: "Tugas akhir · SMKN 5 Samarinda · Jan – Feb 2026",
         summary:
-          "Sistem Informasi Gangguan Aset Pusat: pengelolaan aset serta pemantauan dan pemeliharaan CCTV. Dikembangkan saat magang di Otorita IKN.",
-        highlight: "QR Code terenkripsi AES-256-GCM",
-        link: { href: "https://nexaspace.site/login", text: "Kunjungi SIGAP" },
-        images: [{ src: "/projects/sigap/login.jpg", thumb: "/projects/sigap/foto.jpg", label: "Halaman masuk", alt: "Halaman masuk SIGAP" }],
-        flow: ["Next.js", "Go Fiber", "PostgreSQL"],
-        stack: ["Go Fiber", "Next.js", "PostgreSQL", "MediaMTX"],
+          "Sistem presensi siswa berbasis QR Code dan integrasi fingerprint Fingerspot untuk SMKN 5 Samarinda. Petugas mengonfirmasi foto siswa dalam 60 detik dengan peringatan dini ketidakhadiran.",
+        highlight: "CI/CD 7 job dengan atomic release & integrasi Fingerspot",
+        defaultView: "preview" as const,
+        flow: ["GitHub Actions", "Atomic Release", "Nginx + Laravel 12", "MySQL 8"],
+        stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "Nginx", "GitHub Actions"],
+        link: {
+          href: "https://simpres5.zenoba.tech/login",
+          text: "Portal login Simpres5",
+          note: "Memerlukan akun sekolah",
+        },
+        images: [
+          {
+            src: "/projects/simpres5/login.webp",
+            thumb: "/projects/simpres5/form.webp",
+            label: "Halaman masuk",
+            alt: "Halaman masuk Simpres5",
+          },
+        ],
       },
       {
-        name: "Salut UT Samarinda",
-        meta: "Web developer freelance · November 2025",
-        summary: "Website profil dan portal berita untuk Sentra Layanan Universitas Terbuka (SALUT) Samarinda, berisi berita, agenda, galeri, dan informasi akademik.",
-        highlight: "Berita dan konten dikelola lewat panel admin Filament",
-        flow: ["Laravel", "Filament"],
-        stack: ["Laravel", "Filament"],
-        link: { href: "https://salut-utsamarinda.com/", text: "Kunjungi Salut UT" },
-        images: [{ src: "/projects/salut-ut/home.jpg", label: "Beranda", alt: "Beranda website Salut UT Samarinda", full: "/projects/salut-ut/full.jpg" }],
+        name: "Zenoba",
+        meta: "Inisiatif personal · zenoba.tech",
+        summary:
+          "Platform pembelajaran infrastruktur TI interaktif yang saya inisiasi secara mandiri untuk pemula dan siswa TKJ. Alurnya mencakup materi, simulasi, lab praktik, tantangan, dan proyek studi kasus.",
+        highlight: "Lab subnetting, VLAN, routing, dan troubleshooting",
+        defaultView: "preview" as const,
+        flow: ["Next.js", "Prisma API", "PostgreSQL", "Docker"],
+        stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Docker"],
+        link: { href: "https://zenoba.tech", text: "Kunjungi zenoba.tech" },
+        images: [
+          {
+            src: "/projects/zenoba/home.webp",
+            label: "Beranda",
+            alt: "Beranda Zenoba",
+            full: "/projects/zenoba/full.webp",
+          },
+        ],
       },
       {
         name: "Website SMKN 5 Samarinda",
-        meta: "Web developer freelance · Februari 2026",
-        summary: "Website profil resmi SMK Negeri 5 Samarinda berisi berita, jurusan, fasilitas, agenda, dan cerita alumni. Konten dikelola sekolah lewat panel admin Filament.",
+        meta: "Web developer lepas · Februari 2026",
+        summary:
+          "Website profil resmi SMK Negeri 5 Samarinda berisi berita, jurusan, fasilitas, agenda, dan cerita alumni yang dikelola sekolah melalui panel admin Filament.",
         highlight: "Tercatat sebagai Hak Cipta Program Komputer",
-        flow: ["Laravel", "Filament"],
-        stack: ["Laravel", "Filament"],
+        defaultView: "preview" as const,
+        flow: ["Nginx", "Laravel + Filament", "MySQL"],
+        stack: ["Laravel", "Filament", "MySQL"],
         link: { href: "https://smkn5smr.sch.id/", text: "Kunjungi SMKN 5" },
-        images: [{ src: "/projects/smkn5/home.jpg", label: "Beranda", alt: "Beranda website SMKN 5 Samarinda", full: "/projects/smkn5/full.jpg" }],
+        images: [
+          {
+            src: "/projects/smkn5/home.webp",
+            label: "Beranda",
+            alt: "Beranda website SMKN 5 Samarinda",
+            full: "/projects/smkn5/full.webp",
+          },
+        ],
       },
-    ],
+      {
+        name: "SALUT UT Samarinda",
+        meta: "Web developer lepas · Nov – Des 2025",
+        summary:
+          "Portal informasi, berita, dan dashboard penerimaan mahasiswa baru (PMB) untuk SALUT Universitas Terbuka Samarinda dengan CMS Filament, unggah & verifikasi berkas, serta pemantauan status pendaftar.",
+        highlight: "CMS Filament & alur verifikasi berkas pendaftar",
+        defaultView: "preview" as const,
+        flow: ["Nginx", "Laravel + Filament", "MySQL"],
+        stack: ["Laravel", "Filament", "MySQL"],
+        link: { href: "https://salut-utsamarinda.com/", text: "Kunjungi SALUT UT" },
+        images: [
+          {
+            src: "/projects/salut-ut/home.webp",
+            label: "Beranda",
+            alt: "Beranda website SALUT UT Samarinda",
+            full: "/projects/salut-ut/full.webp",
+          },
+        ],
+      },
+    ] as ProjectItem[],
   },
   others: {
-    title: "Project lain",
+    title: "Proyek infrastruktur & lainnya",
+    repoLabel: "Lihat kode di GitHub",
+    liveLabel: "Kunjungi situs",
     items: [
-      { name: "Infrastruktur self-hosted", summary: "Layanan yang saya kelola sendiri di VPS Ubuntu dengan Docker, Nginx, dan Cloudflare, termasuk P9 Vault, pengelola kata sandi pribadi." },
-      { name: "Ummu Nada", summary: "Aplikasi web dengan login Google OAuth 2.0, tercatat sebagai Hak Cipta Program Komputer." },
-    ],
+      {
+        name: "NexaSpace — SaaS Kos & Auto-Throttle WiFi MikroTik",
+        meta: "Backend & integrasi jaringan · 2026",
+        metric: "MikroTik RouterOS API · Multi-Tenant SaaS",
+        summary:
+          "Platform SaaS multi-tenant tiga peran (developer, juragan, tenant) untuk manajemen kos digital dengan fitur inti Auto-Throttle WiFi Billing System yang terhubung langsung ke MikroTik RouterOS API. Penghuni yang menunggak otomatis dibatasi bandwidth-nya dan langsung dipulihkan setelah pembayaran dikonfirmasi, didukung Laravel Queue, Scheduler, dan generator tagihan PDF.",
+        stack: ["Laravel 13", "PHP 8.4", "Filament 5.6", "MySQL 8", "MikroTik RouterOS API", "Queue & Scheduler"],
+        repoUrl: "https://github.com/notyourkise/nexaspace",
+      },
+      {
+        name: "Checkmk Network Monitoring & WireGuard",
+        meta: "Otorita IKN · 2026",
+        metric: "Checkmk CE 2.4.0p27 · WireGuard wg0",
+        summary:
+          "Implementasi pemantauan ketersediaan perangkat jaringan menggunakan Checkmk Community Edition 2.4.0p27 berbasis Docker. Mencakup pemantauan reachability lewat ICMP ping, pengelompokan host berdasarkan area/persil, penyajian status operasional, serta jalur akses pemantauan privat melalui WireGuard.",
+        stack: ["Checkmk CE", "WireGuard", "Docker", "Linux"],
+      },
+      {
+        name: "Headwind MDM — Deployment 44 Perangkat e-Kiosk",
+        meta: "Otorita IKN · 2026",
+        metric: "44 / 44 e-Kiosk Provisioned",
+        summary:
+          "Koordinasi instalasi dan provisioning profil Headwind Mobile Device Management pada 44 unit perangkat e-Kiosk di OIKN. Meliputi pembagian tugas tim lapangan, pelacakan progres terstruktur, troubleshooting di lokasi, serta penyusunan panduan instalasi yang dapat direplikasi.",
+        stack: ["Headwind MDM", "Android e-Kiosk", "Field Runbooks"],
+      },
+      {
+        name: "P9 Vault — Encrypted Password Manager & Self-Hosted VPS",
+        meta: "Layanan self-hosted · 2026",
+        metric: "Encrypted Vault · TOTP 2FA · Browser Extension",
+        summary:
+          "Pengelola kata sandi pribadi dengan vault terenkripsi untuk password, catatan, custom field rahasia, riwayat password, dan secret 2FA. Dilengkapi verifikasi TOTP berlapis, browser extension, antarmuka SPA React + TypeScript, serta API Laravel yang berjalan self-hosted di VPS Ubuntu (Docker, Nginx, Cloudflare).",
+        stack: ["Laravel API", "React", "TypeScript", "TOTP 2FA", "Browser Extension", "Ubuntu VPS", "Docker", "Nginx"],
+      },
+      {
+        name: "ComicHub — Self-Hosted Media Tracker & Worker Pipeline",
+        meta: "Arsitektur self-hosted · 2026",
+        metric: "FastAPI · Celery · Redis 7 · Caddy 2",
+        summary:
+          "Pelacak pustaka komik/manga self-hosted privat (v0.1–v0.6) untuk memantau pembaruan sumber melalui URL dan menyimpan progres baca tanpa melakukan mirroring konten pihak ketiga. Menggunakan worker latar belakang Celery + Redis, migrasi Alembic, cadangan otomatis, mode offline + push, monitoring, dan reverse proxy HTTPS Caddy 2.",
+        stack: ["FastAPI", "Python", "Celery", "PostgreSQL 16", "Redis 7", "Next.js 15", "Caddy 2", "Docker Compose"],
+      },
+      {
+        name: "SPK-WP — Sistem Prioritas Investasi",
+        meta: "Aplikasi backend · 2026",
+        metric: "Weighted Product · 27 Unit Bisnis",
+        summary:
+          "Sistem pendukung keputusan berbasis web untuk menentukan prioritas investasi pada 27 unit bisnis menggunakan metode Weighted Product (WP) yang berjalan transparan di backend, menyajikan rekomendasi peringkat secara ringkas dalam bahasa bisnis yang mudah dipahami pengambil keputusan.",
+        stack: ["Laravel 11", "MySQL", "Blade", "Weighted Product"],
+        repoUrl: "https://github.com/notyourkise/SPK-WP",
+      },
+      {
+        name: "Portal Berita — Modern News CMS",
+        meta: "Sistem manajemen konten · 2026",
+        metric: "RBAC 3 Level · Media Optimization",
+        summary:
+          "Content Management System berbasis web untuk pengelolaan berita daring dengan panel admin Filament. Dilengkapi manajemen artikel Rich Text Editor, kategori & tag, kontrol akses berbasis peran 3 level (Admin, Redaktur, Reporter), serta unggah dan optimasi media otomatis.",
+        stack: ["Laravel 12", "Filament 3", "PHP", "MySQL", "RBAC"],
+        repoUrl: "https://github.com/notyourkise/Portal-Berita",
+      },
+      {
+        name: "Student Performance Analytics",
+        meta: "Analitik basis data · 2025",
+        metric: "Streamlit · PostgreSQL Dashboard",
+        summary:
+          "Aplikasi analitik interaktif berbasis Python dan Streamlit yang terhubung ke PostgreSQL untuk melacak, memfilter, dan memvisualisasikan tren performa akademik siswa secara langsung dari basis data relasional.",
+        stack: ["Python", "Streamlit", "PostgreSQL"],
+        repoUrl: "https://github.com/notyourkise/Abd-Kel6-Tubes",
+      },
+      {
+        name: "Ummu Nada",
+        meta: "Web UMKM & Hak Cipta Program Komputer · 2025",
+        metric: "Next.js 15 · Tailwind CSS v4 · HKI",
+        summary:
+          "Website profil UMKM lokal untuk katalog produk, kemitraan, informasi lokasi & jam operasional, serta alur kontak cepat yang dirancang responsif dengan Next.js 15 dan Tailwind CSS v4, serta pengembangan terkait yang tercatat sebagai Hak Cipta Program Komputer.",
+        stack: ["Next.js 15", "TypeScript", "Tailwind CSS v4"],
+        repoUrl: "https://github.com/notyourkise/Ummu-Nada",
+        liveUrl: "https://ummu-nada.vercel.app",
+      },
+    ] as OtherProjectItem[],
   },
   services: {
-    title: "Yang bisa saya bantu",
+    title: "Fokus teknis",
     items: [
-      { name: "Aplikasi web", summary: "Perancangan database, API, dan aplikasi sampai siap dipakai." },
-      { name: "Setup server", summary: "Konfigurasi VPS Linux, Nginx, Docker, domain, dan Cloudflare." },
-      { name: "Deployment otomatis", summary: "Pipeline rilis dengan GitHub Actions supaya update lebih terkendali." },
+      {
+        name: "Backend & arsitektur API",
+        summary:
+          "Perancangan skema basis data relasional, REST API (Go Fiber / Laravel), autentikasi aman, hingga aplikasi siap produksi.",
+      },
+      {
+        name: "Infrastruktur, jaringan & server",
+        summary:
+          "Administrasi Linux/Ubuntu VPS, Docker, Nginx, MikroTik routing/switching, monitoring Checkmk, WireGuard, dan Cloudflare.",
+      },
+      {
+        name: "Otomatisasi rilis & keamanan",
+        summary:
+          "Pipeline CI/CD GitHub Actions dengan atomic release, enkripsi data, hardening layanan, serta pengujian dasar keamanan aplikasi web.",
+      },
     ],
   },
   experience: {
     title: "Pengalaman",
     items: [
-      { place: "Zenoba", role: "Founder dan CEO", period: "", summary: "Membangun platform belajar infrastruktur IT interaktif di zenoba.tech." },
       {
-        place: "Otorita Ibu Kota Nusantara",
-        role: "Magang, tim Smart Infrastructure",
-        period: "Juli - Desember 2026",
-        summary: "Mengembangkan SIGAP, mengonfigurasi Headwind MDM untuk e-Kiosk, provisi server Proxmox, dan monitoring jaringan dengan Checkmk.",
-      },
-      {
-        place: "SMKN 5 Samarinda",
-        role: "Web developer, lepas",
-        period: "Februari 2026",
-        summary: "Membangun website profil resmi SMK Negeri 5 Samarinda dengan Laravel dan Filament, tercatat sebagai Hak Cipta Program Komputer.",
-      },
-      {
-        place: "SALUT UT Samarinda",
-        role: "Web developer, lepas",
-        period: "November 2025",
-        summary: "Membangun website profil dan portal berita SALUT UT Samarinda dengan Laravel dan Filament, lengkap dengan panel admin untuk mengelola berita dan konten.",
+        place: "Otorita Ibu Kota Nusantara (OIKN)",
+        role: "Smart Infrastructure Intern",
+        period: "Juli – Desember 2026",
+        summary:
+          "Mengembangkan backend dan deployment SIGAP, mengoordinasikan provisioning Headwind MDM pada 44 e-Kiosk, mendukung monitoring jaringan Checkmk & WireGuard, survei konektivitas WiFiman/G-NetTrack Lite, serta dokumentasi DRP, BCP, dan audit SI/TI.",
       },
       {
         place: "PT Berca Hardayaperkasa",
-        role: "National Support Associate, lepas",
-        period: "",
-        summary: "Implementasi dan dukungan infrastruktur jaringan, access point, dan perangkat kerja.",
-        photo: { src: "/foto/berca.jpg", alt: "Saya di samping rak jaringan saat bertugas untuk PT Berca Hardayaperkasa" },
-      },
-      {
-        place: "Institut Teknologi Kalimantan",
-        role: "Asisten dosen",
-        period: "",
-        summary: "Mata kuliah Pemrograman Lanjut dan Keamanan Sistem Informasi.",
+        role: "National Support Associate",
+        period: "Juni 2025 – Desember 2026",
+        summary:
+          "Technical liaison dan field support untuk klien korporasi dan BUMN di Kalimantan Timur: instalasi fisik perangkat, penarikan & terminasi kabel LAN, konfigurasi switch/router/access point, pengujian go-live, serta preventive maintenance.",
+        photo: {
+          src: "/foto/berca.webp",
+          alt: "Fikri di samping rak jaringan saat bertugas untuk PT Berca Hardayaperkasa",
+        },
       },
       {
         place: "Google Student Ambassador",
-        role: "Ambassador",
+        role: "Ambassador (Batch 2)",
         period: "2026",
-        summary: "Menyelenggarakan kegiatan Gemini & Google AI 101 dan Gemini in Action untuk mahasiswa.",
+        summary:
+          "Menyelenggarakan edukasi teknologi AI bagi mahasiswa, termasuk sesi “Gemini & Google AI 101: Fondasi AI untuk Mahasiswa Sistem Informasi” (24 Oktober 2026).",
       },
-    ],
+      {
+        place: "SMK Negeri 5 Samarinda",
+        role: "Web Developer (Lepas)",
+        period: "Januari – Februari 2026",
+        summary:
+          "Membangun website profil resmi sekolah dengan Laravel dan Filament (tercatat sebagai Hak Cipta Program Komputer) serta sistem presensi QR dan integrasi Fingerspot.",
+      },
+      {
+        place: "SALUT UT Samarinda",
+        role: "Web Developer (Lepas)",
+        period: "November – Desember 2025",
+        summary:
+          "Membangun portal profil, berita, dan dashboard PMB dengan Laravel dan Filament lengkap dengan verifikasi berkas serta pemantauan status pendaftar.",
+      },
+      {
+        place: "Institut Teknologi Kalimantan",
+        role: "Asisten Dosen Keamanan Sistem Informasi",
+        period: "Pengalaman akademik",
+        summary:
+          "Mendukung asistensi mata kuliah Keamanan Sistem Informasi, menyusun rubrik penilaian berbobot di Excel, dan membuat sistem penjadwalan asistensi terintegrasi Google Calendar.",
+      },
+      {
+        place: "IEEE ITK Student Branch & Studi Ekskursi SI",
+        role: "Kepala Departemen Hubungan Luar & Ketua Pelaksana",
+        period: "Oktober 2024 – Desember 2025",
+        summary:
+          "Memimpin komunikasi mitra eksternal dan outreach di IEEE ITK Student Branch (Des 2024 – Des 2025) serta perencanaan teknis dan logistik Studi Ekskursi Sistem Informasi 2025.",
+      },
+    ] as ExperienceItem[],
   },
   about: {
     title: "Tentang saya",
     body: [
-      "Saya Muhammad Fikri Haikal Ariadma, mahasiswa S1 Sistem Informasi Institut Teknologi Kalimantan yang sudah sidang skripsi dan menunggu wisuda April 2027. Saya fokus di backend web, infrastruktur IT, administrasi sistem, DevOps, jaringan, dan keamanan siber.",
-      "Bagi saya, membangun perangkat lunak tidak berhenti di aplikasi yang berjalan. Arsitekturnya juga harus aman, efisien, terukur, dan mudah dipelihara. Karena itu saya mengerjakan alurnya dari perancangan database dan API, enkripsi, sampai administrasi server Linux, container, dan otomatisasi deployment di VPS.",
-      "Selama magang di Otorita Ibu Kota Nusantara, saya mengembangkan SIGAP dan ikut mengelola infrastruktur. Di sana saya juga belajar pengelolaan aset TI, monitoring jaringan, Business Continuity Plan, Disaster Recovery Plan, audit sistem informasi, dan tata kelola TI.",
-      "Sekarang saya sedang mendalami keamanan aplikasi web dan penetration testing di lingkungan latihan Kali Linux, termasuk SQL Injection dan XSS. Saya juga memanfaatkan tools AI seperti Gemini CLI, Codex, dan OpenCode untuk mempercepat pengembangan.",
+      "Saya Muhammad Fikri Haikal Ariadma, lulusan sidang tugas akhir S1 Sistem Informasi Institut Teknologi Kalimantan (IPK 3,49/4,00) dengan latar belakang SMK Teknik Komputer dan Jaringan. Fokus utama saya ada pada backend web, infrastruktur TI, administrasi sistem Linux, jaringan, dan keamanan aplikasi.",
+      "Bagi saya, membangun perangkat lunak tidak berhenti saat fitur berjalan—sistemnya harus aman, terukur, mudah dipantau, dan andal di produksi. Saya terbiasa menangani alur dari perancangan basis data dan API, enkripsi, container Docker, konfigurasi Nginx/MikroTik, hingga pipeline CI/CD di VPS.",
+      "Melalui pengalaman lapangan di PT Berca Hardayaperkasa dan magang Smart Infrastructure di Otorita Ibu Kota Nusantara, saya juga mengasah praktik operasional nyata: manajemen perangkat e-Kiosk, pemantauan jaringan Checkmk & WireGuard, serta dokumentasi DRP, BCP, dan audit SI/TI.",
     ],
+    educationTitle: "Pendidikan",
+    education: [
+      {
+        school: "Institut Teknologi Kalimantan (ITK)",
+        detail: "S1 Sistem Informasi · IPK 3,49/4,00",
+        period: "2023 – 2026",
+      },
+      {
+        school: "SMK Negeri 5 Samarinda",
+        detail: "Teknik Komputer dan Jaringan",
+        period: "2020 – 2023",
+      },
+    ],
+    certificationsTitle: "Sertifikasi & kredensial",
+    certifications: [
+      {
+        name: "MikroTik Certified Routing Engineer (MTCRE)",
+        detail: "Routing lanjutan & manajemen jaringan MikroTik RouterOS",
+      },
+      {
+        name: "MikroTik Certified Network Associate (MTCNA)",
+        detail: "Fundamental konfigurasi & troubleshooting MikroTik",
+      },
+      {
+        name: "EF SET English Certificate — 83/100 (CEFR C2)",
+        detail: "8 Oktober 2026 · Verifikasi sertifikat",
+        href: "https://cert.efset.org/id/nb9UW6",
+      },
+      {
+        name: "Pelatihan Dicoding & Coding Studio",
+        detail: "Pemrograman Web, JavaScript, SQL, Fundamental Network Computer, Cyber Security",
+      },
+    ] as CertificationItem[],
+    skillsTitle: "Keahlian teknis",
     skills: [
-      { group: "Backend", items: "Go Fiber, Laravel, PostgreSQL, MySQL" },
-      { group: "Frontend", items: "Next.js, Tailwind CSS" },
-      { group: "Infrastruktur", items: "Linux, Docker, Nginx, Proxmox, Cloudflare" },
-      { group: "Otomatisasi", items: "Git, GitHub Actions" },
-      { group: "Keamanan", items: "AES-256, Kali Linux, pengujian SQL Injection dan XSS" },
+      {
+        group: "Jaringan & Field Support",
+        items: ["MikroTik RouterOS", "LAN / VLAN", "Switch & AP", "WiFiman", "G-NetTrack Lite"],
+      },
+      {
+        group: "Infrastruktur & Ops",
+        items: ["Linux / Ubuntu", "Docker", "Nginx", "VPS", "Checkmk", "WireGuard", "Headwind MDM", "Cloudflare"],
+      },
+      {
+        group: "Backend & Basis Data",
+        items: ["Go", "Go Fiber", "Laravel", "Filament", "REST API", "PostgreSQL", "MySQL", "Prisma"],
+      },
+      {
+        group: "Frontend & Otomatisasi",
+        items: ["Next.js", "TypeScript", "Tailwind CSS", "Git", "GitHub Actions"],
+      },
+      {
+        group: "Keamanan & Tata Kelola",
+        items: ["AES-256-GCM", "Google OAuth 2.0", "Kali Linux", "SQLi / XSS Testing", "DRP & BCP"],
+      },
     ],
   },
   beyond: {
     title: "Di luar kerja",
-    body: "Saya membuat game di Roblox Studio (WildLens, Scrub & Flip), bereksperimen dengan pembelajaran 3D lewat Simulator Ekonomi Kantin, dan mengelola produksi konten lewat Social Content Hub.",
+    body: "Saya membangun game di Roblox Studio (WildLens, Scrub & Flip) serta browser game statis Calaktus, bereksperimen dengan pembelajaran 3D lewat Simulator Ekonomi Kantin, dan merancang alur produksi konten lewat Social Content Hub.",
   },
   contact: {
     title: "Mari ngobrol",
-    body: "Terbuka untuk lowongan kerja, proyek freelance, dan kolaborasi.",
+    body: "Terbuka untuk peluang kerja penuh waktu (Backend / Infrastructure / DevOps), proyek teknis, dan kolaborasi engineering.",
+    availability: "Berbasis di Balikpapan, Kalimantan Timur · Terbuka untuk remote maupun onsite.",
+    copyEmail: "Salin email",
+    copied: "Email tersalin",
+    sendEmail: "Kirim email",
     pending: "Kontak akan segera ditambahkan.",
+  },
+  footer: {
+    backToTop: "Kembali ke atas",
   },
 };
 
@@ -187,159 +510,396 @@ export type Dictionary = typeof id;
 const en: Dictionary = {
   meta: {
     title: "Muhammad Fikri Haikal Ariadma | Backend & Infrastructure Engineer",
-    description: "Fikri's portfolio: web backends, server infrastructure, deployment, and application security.",
+    description:
+      "Portfolio of Muhammad Fikri Haikal Ariadma: web backends (Go Fiber, Laravel), Linux/Docker/Nginx infrastructure, MikroTik networking (MTCRE, MTCNA), and application security.",
+    ogLocale: "en_US",
   },
-  nav: { projects: "Projects", experience: "Experience", about: "About", contact: "Contact", cv: "Download CV" },
-  themeLabel: "Toggle light or dark theme",
-  carousel: { label: "Photo gallery", show: "Show photo" },
-  switchLabel: "Ganti ke Bahasa Indonesia",
+  skipToContent: "Skip to main content",
+  navLabel: "Primary navigation",
+  menuLabel: "Toggle navigation menu",
+  nav: {
+    projects: "Projects",
+    experience: "Experience",
+    about: "About",
+    contact: "Contact",
+    cv: "Download CV (ID)",
+  },
+  themeLabel: {
+    toDark: "Switch to dark theme",
+    toLight: "Switch to light theme",
+  },
+  carousel: {
+    label: "Profile photo gallery",
+    show: "Show photo",
+    nextHint: "Click for next photo",
+    of: "of",
+  },
+  switchLabel: "Switch language to Bahasa Indonesia",
+  marqueeLabel: "Core technologies",
   hero: {
     role: "Backend & Infrastructure Engineer",
-    summary: "I build backend applications, then run and secure them on the server.",
+    roles: ["Infrastructure", "DevOps", "Security"],
+    summary:
+      "I design web backends, manage Linux servers and networks, and keep production services secure and reliable.",
     primary: "View projects",
     secondary: "Contact me",
   },
   projects: {
     title: "Featured projects",
-    flow: "System flow",
+    flow: "System architecture flow",
+    tabs: {
+      preview: "Preview",
+      architecture: "Architecture",
+    },
+    scrollHint: "Hover or scroll the preview to inspect the full page",
     items: [
       {
-        name: "Zenoba",
-        meta: "Founder & CEO",
-        summary: "An interactive IT infrastructure learning platform for vocational students and beginners, where I am Founder and CEO. It moves from lessons and simulators to labs, challenges, and consultant projects. The Networking path is available, with other fields to follow.",
-        highlight: "Subnetting, VLAN, routing, and troubleshooting labs",
-        flow: [],
-        stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Docker"],
-        link: { href: "https://zenoba.tech", text: "Visit zenoba.tech" },
-        images: [{ src: "/projects/zenoba/home.jpg", label: "Home page", alt: "Zenoba home page", full: "/projects/zenoba/full.jpg" }],
-      },
-      {
-        name: "Simpres5",
-        meta: "Final-year project · SMKN 5 Samarinda",
-        summary: "A QR-based student attendance system for SMKN 5 Samarinda, built as my final-year project. Officers confirm the student photo within 60 seconds, and an early warning system flags frequent unexcused absences.",
-        highlight: "7-job CI/CD with atomic releases",
-        flow: ["GitHub Actions", "Atomic release", "Nginx"],
-        stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "Nginx"],
-        link: { href: "https://simpres5.zenoba.tech/login", text: "Visit Simpres5" },
+        name: "SIGAP",
+        meta: "OIKN Internship · Jul – Dec 2026",
+        summary:
+          "Central asset disruption system for tracking digital assets and monitoring/maintaining CCTV in the Smart Infrastructure team at the Nusantara Capital Authority.",
+        highlight: "AES-256-GCM encrypted QR codes & MediaMTX streaming",
+        defaultView: "preview" as const,
+        flow: ["Next.js UI", "Go Fiber API", "PostgreSQL", "MediaMTX + Docker"],
+        stack: ["Go Fiber", "Next.js", "PostgreSQL", "MediaMTX", "Docker", "Nginx"],
+        link: {
+          href: "https://nexaspace.site/login",
+          text: "SIGAP login portal",
+          note: "Internal access",
+        },
         images: [
-          { src: "/projects/simpres5/login.jpg", thumb: "/projects/simpres5/form.jpg", label: "Sign in", alt: "Simpres5 sign-in page" },
+          {
+            src: "/projects/sigap/login.webp",
+            thumb: "/projects/sigap/foto.webp",
+            label: "Sign in",
+            alt: "SIGAP sign-in page",
+          },
         ],
       },
       {
-        name: "SIGAP",
-        meta: "Internship at the Nusantara Capital Authority · 2026",
+        name: "Simpres5",
+        meta: "Final-year project · SMKN 5 Samarinda · Jan – Feb 2026",
         summary:
-          "A central asset disruption system for managing assets and monitoring and maintaining CCTV. Built during my internship at the Nusantara Capital Authority.",
-        highlight: "AES-256-GCM encrypted QR codes",
-        link: { href: "https://nexaspace.site/login", text: "Visit SIGAP" },
-        images: [{ src: "/projects/sigap/login.jpg", thumb: "/projects/sigap/foto.jpg", label: "Sign in", alt: "SIGAP sign-in page" }],
-        flow: ["Next.js", "Go Fiber", "PostgreSQL"],
-        stack: ["Go Fiber", "Next.js", "PostgreSQL", "MediaMTX"],
+          "QR-based student attendance system with Fingerspot fingerprint hardware integration for SMKN 5 Samarinda. Officers verify student photos within 60 seconds with automated absence early warnings.",
+        highlight: "7-job CI/CD with atomic releases & Fingerspot integration",
+        defaultView: "preview" as const,
+        flow: ["GitHub Actions", "Atomic Release", "Nginx + Laravel 12", "MySQL 8"],
+        stack: ["Laravel 12", "MySQL 8", "Tailwind CSS", "Nginx", "GitHub Actions"],
+        link: {
+          href: "https://simpres5.zenoba.tech/login",
+          text: "Simpres5 login portal",
+          note: "School account required",
+        },
+        images: [
+          {
+            src: "/projects/simpres5/login.webp",
+            thumb: "/projects/simpres5/form.webp",
+            label: "Sign in",
+            alt: "Simpres5 sign-in page",
+          },
+        ],
       },
       {
-        name: "Salut UT Samarinda",
-        meta: "Freelance web developer · November 2025",
-        summary: "Profile and news website for the Universitas Terbuka service center (SALUT) in Samarinda, with news, agenda, gallery, and academic information.",
-        highlight: "News and content managed through a Filament admin panel",
-        flow: ["Laravel", "Filament"],
-        stack: ["Laravel", "Filament"],
-        link: { href: "https://salut-utsamarinda.com/", text: "Visit Salut UT" },
-        images: [{ src: "/projects/salut-ut/home.jpg", label: "Home page", alt: "Salut UT Samarinda home page", full: "/projects/salut-ut/full.jpg" }],
+        name: "Zenoba",
+        meta: "Personal initiative · zenoba.tech",
+        summary:
+          "An interactive IT infrastructure learning platform I independently initiated for vocational students and beginners, moving from lessons and simulators to hands-on labs, challenges, and case-study projects.",
+        highlight: "Subnetting, VLAN, routing, and troubleshooting labs",
+        defaultView: "preview" as const,
+        flow: ["Next.js", "Prisma API", "PostgreSQL", "Docker"],
+        stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Docker"],
+        link: { href: "https://zenoba.tech", text: "Visit zenoba.tech" },
+        images: [
+          {
+            src: "/projects/zenoba/home.webp",
+            label: "Home page",
+            alt: "Zenoba home page",
+            full: "/projects/zenoba/full.webp",
+          },
+        ],
       },
       {
         name: "SMKN 5 Samarinda website",
         meta: "Freelance web developer · February 2026",
-        summary: "The official profile website of SMK Negeri 5 Samarinda, with news, study programs, facilities, events, and alumni stories. The school manages the content through a Filament admin panel.",
+        summary:
+          "Official profile website of SMK Negeri 5 Samarinda featuring news, study programs, facilities, events, and alumni stories managed through a Filament admin panel.",
         highlight: "Registered software copyright",
-        flow: ["Laravel", "Filament"],
-        stack: ["Laravel", "Filament"],
+        defaultView: "preview" as const,
+        flow: ["Nginx", "Laravel + Filament", "MySQL"],
+        stack: ["Laravel", "Filament", "MySQL"],
         link: { href: "https://smkn5smr.sch.id/", text: "Visit SMKN 5" },
-        images: [{ src: "/projects/smkn5/home.jpg", label: "Home page", alt: "SMKN 5 Samarinda website home page", full: "/projects/smkn5/full.jpg" }],
+        images: [
+          {
+            src: "/projects/smkn5/home.webp",
+            label: "Home page",
+            alt: "SMKN 5 Samarinda website home page",
+            full: "/projects/smkn5/full.webp",
+          },
+        ],
       },
-    ],
+      {
+        name: "SALUT UT Samarinda",
+        meta: "Freelance web developer · Nov – Dec 2025",
+        summary:
+          "Information portal and new-student admissions dashboard for Universitas Terbuka's Samarinda service center (SALUT), featuring a Filament CMS, document uploads/verification, and applicant status tracking.",
+        highlight: "Filament CMS & applicant verification workflow",
+        defaultView: "preview" as const,
+        flow: ["Nginx", "Laravel + Filament", "MySQL"],
+        stack: ["Laravel", "Filament", "MySQL"],
+        link: { href: "https://salut-utsamarinda.com/", text: "Visit SALUT UT" },
+        images: [
+          {
+            src: "/projects/salut-ut/home.webp",
+            label: "Home page",
+            alt: "SALUT UT Samarinda home page",
+            full: "/projects/salut-ut/full.webp",
+          },
+        ],
+      },
+    ] as ProjectItem[],
   },
   others: {
-    title: "Other projects",
+    title: "Infrastructure & other projects",
+    repoLabel: "View code on GitHub",
+    liveLabel: "Visit live site",
     items: [
-      { name: "Self-hosted infrastructure", summary: "Services I run myself on an Ubuntu VPS with Docker, Nginx, and Cloudflare, including P9 Vault, a personal password manager." },
-      { name: "Ummu Nada", summary: "Web application with Google OAuth 2.0 sign-in and a registered software copyright." },
-    ],
+      {
+        name: "NexaSpace — Boarding SaaS & MikroTik Auto-Throttle WiFi",
+        meta: "Backend & network integration · 2026",
+        metric: "MikroTik RouterOS API · Multi-Tenant SaaS",
+        summary:
+          "Three-tier multi-tenant SaaS platform (developer, landlord, tenant) for digital boarding-house operations featuring an Auto-Throttle WiFi Billing System integrated directly with the MikroTik RouterOS API. Overdue tenants have bandwidth automatically throttled and instantly restored upon payment confirmation, backed by Laravel Queue, Scheduler, and PDF billing.",
+        stack: ["Laravel 13", "PHP 8.4", "Filament 5.6", "MySQL 8", "MikroTik RouterOS API", "Queue & Scheduler"],
+        repoUrl: "https://github.com/notyourkise/nexaspace",
+      },
+      {
+        name: "Checkmk Network Monitoring & WireGuard",
+        meta: "Nusantara Capital Authority · 2026",
+        metric: "Checkmk CE 2.4.0p27 · WireGuard wg0",
+        summary:
+          "Deployed network availability monitoring using Checkmk Community Edition 2.4.0p27 in Docker. Covers ICMP ping reachability checks, host grouping by zone/parcel, live operational status views, and private monitoring access over WireGuard.",
+        stack: ["Checkmk CE", "WireGuard", "Docker", "Linux"],
+      },
+      {
+        name: "Headwind MDM — 44 e-Kiosk Fleet Deployment",
+        meta: "Nusantara Capital Authority · 2026",
+        metric: "44 / 44 e-Kiosk Provisioned",
+        summary:
+          "Coordinated Headwind Mobile Device Management profile installation and provisioning across 44 e-Kiosk devices at OIKN, covering field task delegation, structured rollout tracking, on-site troubleshooting, and repeatable deployment runbooks.",
+        stack: ["Headwind MDM", "Android e-Kiosk", "Field Runbooks"],
+      },
+      {
+        name: "P9 Vault — Encrypted Password Manager & Self-Hosted VPS",
+        meta: "Self-hosted service · 2026",
+        metric: "Encrypted Vault · TOTP 2FA · Browser Extension",
+        summary:
+          "Personal credential manager with an encrypted vault storing passwords, secure notes, secret custom fields, password history, and 2FA secrets. Features layered TOTP verification, a browser extension, a React + TypeScript SPA, and a Laravel JSON API self-hosted on an Ubuntu VPS (Docker, Nginx, Cloudflare).",
+        stack: ["Laravel API", "React", "TypeScript", "TOTP 2FA", "Browser Extension", "Ubuntu VPS", "Docker", "Nginx"],
+      },
+      {
+        name: "ComicHub — Self-Hosted Media Tracker & Worker Pipeline",
+        meta: "Self-hosted architecture · 2026",
+        metric: "FastAPI · Celery · Redis 7 · Caddy 2",
+        summary:
+          "Private self-hosted media library and chapter tracker (v0.1–v0.6) that monitors source URLs and preserves reading state without mirroring third-party media. Runs Celery + Redis background workers, Alembic migrations, automated backups, offline + push support, monitoring, and Caddy 2 automatic HTTPS reverse proxy.",
+        stack: ["FastAPI", "Python", "Celery", "PostgreSQL 16", "Redis 7", "Next.js 15", "Caddy 2", "Docker Compose"],
+      },
+      {
+        name: "SPK-WP — Investment Priority System",
+        meta: "Backend application · 2026",
+        metric: "Weighted Product · 27 Business Units",
+        summary:
+          "Web-based decision support system evaluating investment priority across 27 business units using the Weighted Product (WP) algorithm transparently on the backend while presenting rankings in clear business language.",
+        stack: ["Laravel 11", "MySQL", "Blade", "Weighted Product"],
+        repoUrl: "https://github.com/notyourkise/SPK-WP",
+      },
+      {
+        name: "Portal Berita — Modern News CMS",
+        meta: "Content management system · 2026",
+        metric: "3-Tier RBAC · Media Optimization",
+        summary:
+          "Web news Content Management System powered by Laravel 12 and Filament 3 with rich-text article workflows, categories & tags, 3-level role-based access control (Admin, Editor, Reporter), and automated media uploads and optimization.",
+        stack: ["Laravel 12", "Filament 3", "PHP", "MySQL", "RBAC"],
+        repoUrl: "https://github.com/notyourkise/Portal-Berita",
+      },
+      {
+        name: "Student Performance Analytics",
+        meta: "Database analytics · 2025",
+        metric: "Streamlit · PostgreSQL Dashboard",
+        summary:
+          "Interactive Python and Streamlit analytics application backed by PostgreSQL to track, filter, and visualize student academic performance directly from relational data.",
+        stack: ["Python", "Streamlit", "PostgreSQL"],
+        repoUrl: "https://github.com/notyourkise/Abd-Kel6-Tubes",
+      },
+      {
+        name: "Ummu Nada",
+        meta: "SME Web & Registered Software Copyright · 2025",
+        metric: "Next.js 15 · Tailwind CSS v4 · Copyrighted",
+        summary:
+          "Responsive local SME profile website covering product catalog, partner onboarding, store hours, and quick customer contact built with Next.js 15 and Tailwind CSS v4, alongside registered software copyright documentation.",
+        stack: ["Next.js 15", "TypeScript", "Tailwind CSS v4"],
+        repoUrl: "https://github.com/notyourkise/Ummu-Nada",
+        liveUrl: "https://ummu-nada.vercel.app",
+      },
+    ] as OtherProjectItem[],
   },
   services: {
-    title: "How I can help",
+    title: "Core capabilities",
     items: [
-      { name: "Web applications", summary: "Database design, APIs, and applications taken through to production." },
-      { name: "Server setup", summary: "Linux VPS, Nginx, Docker, domain, and Cloudflare configuration." },
-      { name: "Automated deployment", summary: "Release pipelines with GitHub Actions for more controlled updates." },
+      {
+        name: "Backend & API engineering",
+        summary:
+          "Relational schema design, Go Fiber and Laravel REST APIs, secure authentication, and maintainable production services.",
+      },
+      {
+        name: "Infrastructure, networking & servers",
+        summary:
+          "Linux/Ubuntu VPS administration, Docker, Nginx, MikroTik routing/switching, Checkmk monitoring, WireGuard, and Cloudflare.",
+      },
+      {
+        name: "Release automation & security",
+        summary:
+          "GitHub Actions CI/CD pipelines with atomic releases, data encryption, service hardening, and foundational web security testing.",
+      },
     ],
   },
   experience: {
     title: "Experience",
     items: [
-      { place: "Zenoba", role: "Founder and CEO", period: "", summary: "Building an interactive IT infrastructure learning platform at zenoba.tech." },
       {
         place: "Nusantara Capital Authority (OIKN)",
-        role: "Intern, Smart Infrastructure team",
-        period: "July - December 2026",
-        summary: "Built SIGAP, configured Headwind MDM for e-Kiosks, provisioned Proxmox servers, and monitored the network with Checkmk.",
-      },
-      {
-        place: "SMKN 5 Samarinda",
-        role: "Web developer, freelance",
-        period: "February 2026",
-        summary: "Built the official profile website for SMK Negeri 5 Samarinda with Laravel and Filament, registered as a software copyright.",
-      },
-      {
-        place: "SALUT UT Samarinda",
-        role: "Web developer, freelance",
-        period: "November 2025",
-        summary: "Built the profile and news website for SALUT UT Samarinda with Laravel and Filament, including an admin panel for managing news and content.",
+        role: "Smart Infrastructure Intern",
+        period: "July – December 2026",
+        summary:
+          "Contributed to SIGAP backend and deployment, coordinated Headwind MDM provisioning across 44 e-Kiosks, supported Checkmk & WireGuard network monitoring, conducted WiFiman/G-NetTrack Lite site surveys, and supported DRP, BCP, and IT audit documentation.",
       },
       {
         place: "PT Berca Hardayaperkasa",
-        role: "National Support Associate, freelance",
-        period: "",
-        summary: "Implemented and supported network infrastructure, access points, and work devices.",
-        photo: { src: "/foto/berca.jpg", alt: "Me beside a network rack while working for PT Berca Hardayaperkasa" },
-      },
-      {
-        place: "Institut Teknologi Kalimantan",
-        role: "Teaching assistant",
-        period: "",
-        summary: "Advanced Programming and Information System Security courses.",
+        role: "National Support Associate",
+        period: "June 2025 – December 2026",
+        summary:
+          "Technical liaison and field support for corporate and state-owned enterprise clients across East Kalimantan: hardware mounting, LAN cabling/termination, switch/router/AP configuration, go-live validation, and preventive maintenance.",
+        photo: {
+          src: "/foto/berca.webp",
+          alt: "Fikri beside a network rack while working for PT Berca Hardayaperkasa",
+        },
       },
       {
         place: "Google Student Ambassador",
-        role: "Ambassador",
+        role: "Ambassador (Batch 2)",
         period: "2026",
-        summary: "Organized Gemini & Google AI 101 and Gemini in Action sessions for students.",
+        summary:
+          "Organized campus AI education initiatives, including “Gemini & Google AI 101: AI Foundations for Information Systems Students” (October 24, 2026).",
       },
-    ],
+      {
+        place: "SMK Negeri 5 Samarinda",
+        role: "Freelance Web Developer",
+        period: "January – February 2026",
+        summary:
+          "Built the school's official profile website with Laravel and Filament (registered software copyright) alongside the QR & Fingerspot attendance system.",
+      },
+      {
+        place: "SALUT UT Samarinda",
+        role: "Freelance Web Developer",
+        period: "November – December 2025",
+        summary:
+          "Built the profile site, news portal, and new-student admissions dashboard with Laravel and Filament, including document verification and applicant tracking.",
+      },
+      {
+        place: "Institut Teknologi Kalimantan",
+        role: "Teaching Assistant — Information System Security",
+        period: "Academic experience",
+        summary:
+          "Assisted students in Information System Security, designed weighted Excel grading rubrics, and created a Google Calendar booking workflow for lab sessions.",
+      },
+      {
+        place: "IEEE ITK Student Branch & IS Study Excursion",
+        role: "Head of External Relations & Event Chair",
+        period: "October 2024 – December 2025",
+        summary:
+          "Led external partnerships and outreach for IEEE ITK Student Branch (Dec 2024 – Dec 2025) and directed technical/logistical coordination for Information Systems Study Excursion 2025.",
+      },
+    ] as ExperienceItem[],
   },
   about: {
     title: "About me",
     body: [
-      "I am Muhammad Fikri Haikal Ariadma, an Information Systems student at Institut Teknologi Kalimantan. I have defended my thesis and will graduate in April 2027. My focus is web backends, IT infrastructure, system administration, DevOps, networking, and cybersecurity.",
-      "To me, building software does not end when the application runs. The architecture also has to be secure, efficient, scalable, and maintainable. So I work across database and API design, encryption, Linux server administration, containers, and automated deployment on VPS.",
-      "During my internship at the Nusantara Capital Authority, I built SIGAP and helped manage infrastructure. I also learned IT asset management, network monitoring, business continuity and disaster recovery planning, information system auditing, and IT governance.",
-      "I am now going deeper into web application security and penetration testing in a Kali Linux lab, including SQL injection and XSS. I also use AI tools such as Gemini CLI, Codex, and OpenCode to speed up development.",
+      "I am Muhammad Fikri Haikal Ariadma, an Information Systems thesis graduate from Institut Teknologi Kalimantan (GPA 3.49/4.00) with a vocational foundation in Computer and Network Engineering. I focus on web backends, IT infrastructure, Linux administration, networking, and application security.",
+      "To me, shipping software does not stop when the app starts—the system must be secure, observable, scalable, and maintainable in production. I work end-to-end across database/API design, encryption, Docker containers, Nginx/MikroTik configuration, and automated VPS deployments.",
+      "Through field engineering at PT Berca Hardayaperkasa and my Smart Infrastructure internship at the Nusantara Capital Authority, I built real operational discipline across e-Kiosk device management, Checkmk & WireGuard monitoring, and DRP/BCP/IT audit documentation.",
     ],
+    educationTitle: "Education",
+    education: [
+      {
+        school: "Institut Teknologi Kalimantan (ITK)",
+        detail: "B.S. in Information Systems · GPA 3.49/4.00",
+        period: "2023 – 2026",
+      },
+      {
+        school: "SMK Negeri 5 Samarinda",
+        detail: "Computer and Network Engineering",
+        period: "2020 – 2023",
+      },
+    ],
+    certificationsTitle: "Certifications & credentials",
+    certifications: [
+      {
+        name: "MikroTik Certified Routing Engineer (MTCRE)",
+        detail: "Advanced routing & MikroTik RouterOS network engineering",
+      },
+      {
+        name: "MikroTik Certified Network Associate (MTCNA)",
+        detail: "Core MikroTik configuration & network troubleshooting",
+      },
+      {
+        name: "EF SET English Certificate — 83/100 (CEFR C2)",
+        detail: "October 8, 2026 · Verify credential",
+        href: "https://cert.efset.org/id/nb9UW6",
+      },
+      {
+        name: "Dicoding & Coding Studio",
+        detail: "Web Development, JavaScript, SQL, Computer Networking, Cyber Security",
+      },
+    ] as CertificationItem[],
+    skillsTitle: "Technical skills",
     skills: [
-      { group: "Backend", items: "Go Fiber, Laravel, PostgreSQL, MySQL" },
-      { group: "Frontend", items: "Next.js, Tailwind CSS" },
-      { group: "Infrastructure", items: "Linux, Docker, Nginx, Proxmox, Cloudflare" },
-      { group: "Automation", items: "Git, GitHub Actions" },
-      { group: "Security", items: "AES-256, Kali Linux, SQL injection and XSS testing" },
+      {
+        group: "Networking & Field Support",
+        items: ["MikroTik RouterOS", "LAN / VLAN", "Switch & AP", "WiFiman", "G-NetTrack Lite"],
+      },
+      {
+        group: "Infrastructure & Ops",
+        items: ["Linux / Ubuntu", "Docker", "Nginx", "VPS", "Checkmk", "WireGuard", "Headwind MDM", "Cloudflare"],
+      },
+      {
+        group: "Backend & Databases",
+        items: ["Go", "Go Fiber", "Laravel", "Filament", "REST API", "PostgreSQL", "MySQL", "Prisma"],
+      },
+      {
+        group: "Frontend & Automation",
+        items: ["Next.js", "TypeScript", "Tailwind CSS", "Git", "GitHub Actions"],
+      },
+      {
+        group: "Security & Governance",
+        items: ["AES-256-GCM", "Google OAuth 2.0", "Kali Linux", "SQLi / XSS Testing", "DRP & BCP"],
+      },
     ],
   },
   beyond: {
     title: "Outside work",
-    body: "I make games in Roblox Studio (WildLens, Scrub & Flip), experiment with 3D learning through a canteen economy simulator, and manage content production with Social Content Hub.",
+    body: "I build games in Roblox Studio (WildLens, Scrub & Flip) and the static browser game Calaktus, experiment with 3D learning through a canteen economy simulator, and manage content production workflows with Social Content Hub.",
   },
   contact: {
     title: "Let's talk",
-    body: "Open to job opportunities, freelance projects, and collaboration.",
+    body: "Open to full-time Backend, Infrastructure, or DevOps roles, technical projects, and engineering collaboration.",
+    availability: "Based in Balikpapan, East Kalimantan · Open to remote and onsite roles.",
+    copyEmail: "Copy email",
+    copied: "Email copied",
+    sendEmail: "Send email",
     pending: "Contact details will be added soon.",
+  },
+  footer: {
+    backToTop: "Back to top",
   },
 };
 

@@ -3,9 +3,8 @@
 import { useEffect } from "react";
 
 /**
- * Satu listener untuk semua efek kursor. Nilainya ditulis ke variabel CSS,
- * jadi React tidak perlu render ulang.
- * [data-spot] mendapat sorotan cahaya, [data-tilt] miring mengikuti kursor.
+ * Satu listener untuk semua efek kursor dengan throttling requestAnimationFrame
+ * agar getBoundingClientRect tidak memicu layout thrashing.
  */
 export function PointerFx() {
   useEffect(() => {
@@ -13,14 +12,23 @@ export function PointerFx() {
     if (!fine.matches) return;
 
     let tilted: HTMLElement | null = null;
+    let raf = 0;
+    let pending: PointerEvent | null = null;
+
     const reset = () => {
       tilted?.style.removeProperty("--rx");
       tilted?.style.removeProperty("--ry");
       tilted = null;
     };
 
-    const move = (event: PointerEvent) => {
-      const target = event.target as Element;
+    const flush = () => {
+      raf = 0;
+      const event = pending;
+      pending = null;
+      if (!event) return;
+
+      const target = event.target as Element | null;
+      if (!target) return;
 
       const spot = target.closest<HTMLElement>("[data-spot]");
       if (spot) {
@@ -41,9 +49,15 @@ export function PointerFx() {
       }
     };
 
+    const move = (event: PointerEvent) => {
+      pending = event;
+      if (!raf) raf = requestAnimationFrame(flush);
+    };
+
     document.addEventListener("pointermove", move, { passive: true });
     document.documentElement.addEventListener("pointerleave", reset);
     return () => {
+      if (raf) cancelAnimationFrame(raf);
       document.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", reset);
       reset();
